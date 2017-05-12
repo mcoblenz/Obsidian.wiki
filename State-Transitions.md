@@ -79,7 +79,7 @@ contract C {
 ~~~~
 
 
-## Option 4: move post-state-transition code to appropriate states.  ##
+## Option 3: move post-state-transition code to appropriate states.  ##
 This option addresses the problem at the risk of hard-to-understand code.
 ~~~~
 contract C {
@@ -96,7 +96,6 @@ contract C {
       m1 = m;
       ->S2();
     }
-
   }
 
   state S2 {
@@ -107,6 +106,28 @@ contract C {
   }
 }
 ~~~~
-- lift code lexically outside states
+
+## Option 4: Lift code outside states.  ##
+~~~~
+contract C {
+  state Start {
+  }
+
+  state S1 {
+    money m1;
+  }
+
+  state S2 {
+    money m2;
+  }
+
+  transaction t(money m) available in Start {
+     ->S1({m1 = m})
+     ->S2({m2 = m1})
+  }
+
+}
+~~~~
+
 - prohibit operations after state change (unworkable)
 - 
