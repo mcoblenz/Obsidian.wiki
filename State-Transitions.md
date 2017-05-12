@@ -54,7 +54,7 @@ contract C {
 ~~~~
 
 ## Option 2: tail-call style.  ##
-
+This option does not seem to be much better because it still requires permitting invoking code from S1 while lexically inside Start.
 ~~~~
 contract C {
   state Start {
@@ -77,7 +77,36 @@ contract C {
   }
 }
 ~~~~
-- state constructors (but only addresses part of the problem)
+
+
+## Option 4: move post-state-transition code to appropriate states.  ##
+This option addresses the problem at the risk of hard-to-understand code.
+~~~~
+contract C {
+  state Start {
+    transaction t(money m) {
+      ->S1(m)
+      // This is confusing; it looks like we should be in S1 after calling t(), but we are actually in S2!
+    }
+  }
+
+  state S1 {
+    money m1;
+    S1(money m) { // State constructor that builds in the behavior we wanted to implement in Start.t().
+      m1 = m;
+      ->S2();
+    }
+
+  }
+
+  state S2 {
+    money m2;
+    S2(money m) { // State constructor that builds in the behavior we wanted to implement in S1.S1().
+      m2 = m;
+    }
+  }
+}
+~~~~
 - lift code lexically outside states
 - prohibit operations after state change (unworkable)
 - 
