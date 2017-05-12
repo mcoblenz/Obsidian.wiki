@@ -167,11 +167,13 @@ contract C {
       }
     }
 
-    transaction u(money m) : (S1 | S2) {
+    transaction u(money m) : S1 {
       (S1 | S2) this = t(m)
       switch (this) {
         case (S1) { // In this block, the type of this is known to be S1. }
-        case (S2) { // In this block, the type of this is known to be S2. }
+        case (S2) { // In this block, the type of this is known to be S2. 
+          S1 this = this->S1({m1 = m2})
+        }
       }
     }
   }
