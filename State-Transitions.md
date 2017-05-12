@@ -108,6 +108,7 @@ contract C {
 ~~~~
 
 ## Option 4: Lift code outside states.  ##
+This addresses the problems above but now it's hard to tell what one can do with a contract in a particular state. Although IDE tools could help with that, it still seems like we lose an important organizational tool.
 ~~~~
 contract C {
   state Start {
@@ -125,9 +126,61 @@ contract C {
      ->S1({m1 = m})
      ->S2({m2 = m1})
   }
-
 }
 ~~~~
 
-- prohibit operations after state change (unworkable)
-- 
+## Option 5: explicitly assigning to "this" ##
+
+Repeated use of "this" seems onerous but this approach at least makes typestate change explicit. But this might get unpleasant when the state is statically unknown (see 5.1).
+~~~~
+contract C {
+  state Start {
+    transaction t(money m) {
+      C.S1 this = this->S1({m1 = m})
+      C.S2 this = this->S2({m2 = m1})
+    }
+  }
+
+  state S1 {
+    money m1;
+  }
+
+  state S2 {
+    money m2;
+  }
+}
+~~~~
+
+### 5.1: exploring sets of possible state results.  ###
+
+What if invoking a transaction can result in a set (of size > 1) of possible states? See u().
+~~~~
+contract C {
+  state Start {
+    transaction t(money m) : (S1 | S2) { // resulting state is either S1 or S2
+      if (m > 10) { 
+        C.S1 this = this->S1({m1 = m}) 
+      }
+      else {
+         C.S2 this = this->S2({m2 = m}) 
+      }
+    }
+
+    transaction u(money m) : (S1 | S2) {
+      (S1 | S2) this = t(m)
+      switch (this) {
+        case (S1) { // In this block, the type of this is known to be S1. }
+        case (S2) { // In this block, the type of this is known to be S2. }
+      }
+    }
+  }
+
+  state S1 {
+    money m1;
+  }
+
+  state S2 {
+    money m2;
+  }
+}
+~~~~
