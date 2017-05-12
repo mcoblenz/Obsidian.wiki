@@ -149,6 +149,8 @@ contract C {
     money m2;
   }
 }
+
+Now, what if someone neglects to assign the result of the state transition to "this"? Perhaps that is a compile error if and only if the typestate of "this" must change as a result.
 ~~~~
 
 ### 5.1: exploring sets of possible state results.  ###
