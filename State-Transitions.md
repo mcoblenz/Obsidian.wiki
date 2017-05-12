@@ -150,7 +150,7 @@ contract C {
   }
 }
 ~~~~
-Now, what if someone neglects to assign the result of the state transition to "this"? Perhaps that is a compile error if and only if the typestate of "this" must change as a result.
+Now, what if someone neglects to assign the result of the state transition to "this"? Perhaps that is a compile error if and only if the typestate of "this" must change as a result. The typestate must change exactly when the result typestate of the transition or invocation is not a subtype of the current typestate of "this".
 
 ### 5.1: exploring sets of possible state results.  ###
 
