@@ -247,3 +247,22 @@ contract C {
   }
 }
 ~~~~
+
+This approach has the potential to replace the existing `match` syntax, except that there are two things missing. One is the ability to do case analysis on objects other than `this`, but we can fix that with a small extension:
+
+~~~~
+Bond.Proposed b =  new Bond();
+b.buy(); 
+b.in Purchased {
+  // in here, b has type "Bond.Purchased"
+  …
+}
+// Code here assumes type of b is Bond.Proposed, which is not the case! 
+// The code here is typechecked as if b: Bond.Purchased 
+//   EXCEPT THAT any code that requires b: Bond.Purchased instead of b: Bond.Proposed will result in an error. 
+// Examples:
+b.buy(); // error: can't buy a purchased bond
+println("hello, world"); // OK, has nothing to do with b
+b.makePayment(); // error: this code must be in an "in" block
+~~~~
+In the above, we enforce that all typestate is expressed explicitly either in variable declarations or in "in" blocks. This provides the documentation-oriented advantages of types. We can also provide IDE-based tooling to do this automatically when necessary (in the example above, moving ~b.makePayment()~ into a block rather than giving an error).
