@@ -214,6 +214,7 @@ contract C {
 Jonathan objected that option 5 mixes up assignment with mutation. This approach uses new syntax to clarify the situation and merges in the ideas from option 2. We support blocks identified by two new syntaxes:
 * `in <S> {…}` means "Assert that the current state is S, and then run the code in the block with "this" having type S. 
 * `if in <S> {…}` means "Dynamically check the state. If the state is S, run the code in the block with "this" having type S.
+
 Code not in either of those constructs would have the same "this" type as before.
 
 In both cases, the compiler would give an error if it could prove that the current state could NOT be S (unreachable code).
