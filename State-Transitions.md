@@ -265,4 +265,17 @@ b.buy(); // error: can't buy a purchased bond
 println("hello, world"); // OK, has nothing to do with b
 b.makePayment(); // error: this code must be in an "in" block
 ~~~~
-In the above, we enforce that all typestate is expressed explicitly either in variable declarations or in "in" blocks. This provides the documentation-oriented advantages of types. We can also provide IDE-based tooling to do this automatically when necessary (in the example above, moving ~b.makePayment()~ into a block rather than giving an error).
+In the above, we enforce that all typestate is expressed explicitly either in variable declarations or in "in" blocks. This provides the documentation-oriented advantages of types. We can also provide IDE-based tooling to do this automatically when necessary (in the example above, moving `b.makePayment()` into a block rather than giving an error).
+
+The second thing that is missing is the ability to check for match exhaustiveness. This seems mostly relevant when querying about OTHER objects. We could modify the match syntax to look like this:
+~~~~
+match b {
+  in Proposed {
+    …
+  }
+  in Purchased {
+    …
+  }
+}
+~~~~
+The purpose of the `match` construct would be to enforce exhaustiveness among the `in` clauses and also abbreviate the `in` clauses so they need not mention `b` each time.
