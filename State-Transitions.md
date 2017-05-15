@@ -78,6 +78,27 @@ contract C {
 }
 ~~~~
 
+## Option 2.1: tail-call style, custom syntax.  ##
+This option seems more appealing than option 2, but the special syntax here can lead to a lot of nesting. Essentially all code after a state transition requires an extra indent.
+~~~~
+contract C {
+  state Start {
+    transaction t(money m) {
+      ->S1({m1 = m}) {
+        ->S2({m2 = m1}) // allowed because we are in S1 now, but still awkward.
+      }
+    }
+  }
+
+  state S1 {
+    money m1;
+  }
+
+  state S2 {
+    money m2;
+  }
+}
+~~~~
 
 ## Option 3: move post-state-transition code to appropriate states.  ##
 This option addresses the problem at the risk of hard-to-understand code.
