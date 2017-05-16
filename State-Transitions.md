@@ -100,6 +100,31 @@ contract C {
 }
 ~~~~
 
+## Option 2.2: suggestion from Jonathan. ##
+
+~~~~
+contract C {
+  state Start {
+    transaction t(money m) {
+      this <- S1{m1 = m}
+          then toS2();
+    }
+  }
+
+  state S1 {
+    money m1;
+
+    transaction toS2() {
+      this <- S2{m2 = m1};
+    }
+  }
+
+  state S2 {
+    money m2;
+  }
+}
+~~~~
+
 ## Option 3: move post-state-transition code to appropriate states.  ##
 This option addresses the problem at the risk of hard-to-understand code.
 ~~~~
