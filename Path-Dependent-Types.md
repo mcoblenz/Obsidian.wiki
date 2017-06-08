@@ -223,3 +223,14 @@ contract C {
   }
 }
 ~~~~
+
+* If the cases where we want path dependent types coincides with the cases where we want to limit construction, we may combine these two concepts. For example:
+
+~~~~
+contract C {
+  contract R { ... }
+  ...
+}
+~~~~
+
+might make the precise type of `R` dependent on `C`, while also disallowing construction of `c.R` outside of the contract `c`.
