@@ -224,7 +224,7 @@ contract C {
 }
 ~~~~
 
-* If the cases where we want path dependent types coincides with the cases where we want to limit construction, we may combine these two concepts. For example:
+* If the cases where we want path dependent types coincide with the cases where we want to limit construction, we may combine these two concepts. For example:
 
 ~~~~
 contract C {
