@@ -39,7 +39,7 @@ The above example is subtly problematic, however, because, although the `Treasur
 
 There are several high-level options for adding support for this in the language.
 
-# Option 1: Do Nothing
+# Option 1: Manual Dynamic Checks
 
 In the absence of any language specific mechanism for value-specific types, the programmer can still distinguish at run-time whether two instances of `Money` are the same by storing a reference back to their `Treasury`:
 
@@ -152,7 +152,8 @@ A slight improvement to this scheme might allow a contract to specify statically
 
 ~~~~
 /* at deployment time, this might be disambiguated to be specifically [t.Money] for some [t] */
-import Money
+import Money;
+
 contract C {
   transaction t(Money m) {
     /* we can generate checks here that [m] is type [t.Money], much like inside of [Treasury] */
@@ -163,3 +164,62 @@ contract C {
 
 # Option 3: Statically Checked Types
 
+Up until now, we have been referring to types of the form `t.Money` where `t : Treasury` only in the description of the options, rather than in the language itself. We can also have these in the language, however, and allow the programmer to use these types explicitly.
+
+This doesn't realistically change anything for the `Money` and `Treasury` contracts when compared with Option 2: we can simply allow the type `Money` in these contracts to refer to the type of `this` and the type `this.Money`, respectively. However, the programmer can also refer to another instance of `Money` by explicitly using the type `t_other.Money`.
+
+The same sort of elision can be made when another contract uses `Money`, but statically disambiguates which `Treasury` instance the type comes from. In other cases, however, the contract programmer will be required to specify `t.Money` for some value `t`. Using an example from before:
+
+~~~~
+contract C {
+  Treasury t;
+  state No_Money {
+    transaction add_money(t.Money m) { ->One_Money with {m1 = m}; }
+  }
+  state One_Money {
+    t.Money m1;
+    transaction add_money(t.Money m) { ->Two_Money with {m2 = m}; }
+  }
+  state Two_Money {
+    t.Money m1, m2;
+    transaction combine_money() { ->One_Money with {m1 = m1.merge(m2)}; }
+  }
+}
+~~~~
+
+Since `m1` and `m2` are guaranteed to be the same type in the state `Two_Money`, the `combine_money` transaction must succeed.
+
+Care must be taken that `t` does not change when a type predicated on `t` is in scope, although the object referred to by `t` may be mutated. This seems reasonably easy to statically check.
+
+Some sort of local alias analysis could be used to infer whether two types `t1.Money` and `t2.Money` are the same, despite having different names. For example:
+
+~~~~
+contract C {
+  state S1 {
+    transaction do_stuff(Treasury t, t.Money m) {
+      /* although it's not immediately clear that [m] is of type [treasury.Money],
+       * this can be inferred in this case by noting that [treasury == t] */
+      ->S2 with { treasury = t, money = m };
+    }
+  }
+  state S2 {
+    Treasury treasury;
+    treasury.Money money;
+  }
+}
+~~~~
+
+# Orthogonal Issues/Extensions
+
+* contracts could have arbitrary type members, not just ones that are defined inside the contract. For example:
+
+~~~~
+contract C {
+  type T;
+  T t;
+  C(Treasury t) {
+    T = t.Money;
+    t = t.distribute_money();
+  }
+}
+~~~~
