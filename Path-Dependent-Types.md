@@ -233,4 +233,4 @@ contract C {
 }
 ~~~~
 
-might make the precise type of `R` dependent on `C`, while also disallowing construction of `c.R` outside of the contract `c`.
+The above code might make the precise type of `R` dependent on `C`, while also disallowing construction of `c.R` outside of the contract `c`.
