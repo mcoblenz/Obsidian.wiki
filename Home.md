@@ -5,6 +5,7 @@ So far this is a place for discussion of various questions in the design of the 
 ### Design topics ### 
 - [[State transitions|state-transitions]]
 - [[Linearity|linearity]]
+- [[Path-Dependent Types|Path-Dependent-Types]]
 
 ### Compiler and runtime architecture ###
 - [[Client-server interaction overview|client-server]]
