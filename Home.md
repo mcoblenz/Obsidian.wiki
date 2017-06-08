@@ -5,3 +5,6 @@ So far this is a place for discussion of various questions in the design of the 
 ### Design topics ### 
 - [[State transitions|state-transitions]]
 - [[Linearity|linearity]]
+
+### Compiler and runtime architecture ###
+- [[Client-server interaction overview|client-server]]
