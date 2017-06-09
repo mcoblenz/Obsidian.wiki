@@ -32,3 +32,34 @@ Also unlike server contracts (for now), clients can import other .obs files that
 If the server reports that a transaction has failed, the stub will throw an exception. Currently, there is no way for the client to catch the exception, which means that the client's transaction will terminate. This may be revised in the future.
 
 Stateful remote contracts are not yet supported. This should be fixed soon.
+
+### Example client-server interaction ###
+Build server process by invoking the Obsidian compiler with these arguments:
+`run --verbose --dump-debug obs_output --output-path obs_output resources/tests/IntContainer.obs`
+Build client process by invoking the Obsidian compiler with these arguments:
+`run --verbose --build-client --dump-debug obs_output --output-path obs_output resources/tests/IntContainerClient.obs`
+
+Now, there is some nastiness that I'd love to fix but don't know how. Maybe you do! The problem is that there doesn't appear to be a supported way to package up dependencies in a jarfile. And I don't see a way of specifying dependencies in the manifest in a way that is not path-dependent. Maybe the solution is to assume the user is going to set up their classpath just right? For now, we write a jarfile that expects protobuf-java-3.2.0.jar and json-20160810.jar to be in the same directory as the jarfile.
+
+Starting from your Obsidian code working directory:
+````
+$ mkdir /tmp/runtime
+$ cp lib/protobuf-java-3.2.0.jar /tmp/runtime
+$ cp lib/json-20160810.jar /tmp/runtime/
+$ cp obs_output/IntContainer.jar /tmp/runtime/
+$ cd /tmp/runtime/
+$ java -jar IntContainer.jar archive 1234
+````
+For the client process, in a separate terminal window, again starting from your Obsidian working directory:
+````
+$ cp obs_output/IntContainerClient.jar /tmp/runtime/
+$ cd /tmp/runtime
+$ java -jar IntContainerClient.jar localhost 1234
+````
+You should see:
+````
+doTransaction: setX
+Received from server: {"result":{"message":"AA==","status":"OK"}}
+doTransaction: setX
+Received from server: {"result":{"message":"Kg==","status":"OK"}}
+````
