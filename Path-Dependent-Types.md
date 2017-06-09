@@ -234,3 +234,45 @@ contract C {
 ~~~~
 
 The above code might make the precise type of `R` dependent on `C`, while also disallowing construction of `c.R` outside of the contract `c`.
+
+# Informal Evaluation
+Option 2 is strictly more capable than Option 1, so there's little reason to select Option 1, unless we find that the assumptions made in Option 2 to generate checks are confusing for users.
+
+Option 3 adds some additional annotation burden to the mix, but the kind of dynamic errors possible in Option 2 would likely go overlooked, especially by new users. To some extent, there are orthogonal factors that determine how usable Option 3 will be (in particular, the thoroughness of the local aliasing analysis that we employ).
+
+Option 3 has other issues as well. In some sense, it breaks encapsulation, since arguments and return values might refer to a specific value. This is okay from the contract's perspective:
+
+~~~~
+contract C {
+  Treasury t;
+  transaction do_stuff(t.Money m) returns t.Money { return m; }
+}
+~~~~
+
+but, when viewed from an interface:
+
+~~~~
+external contract C {
+  /* [t.Money] doesn't make sense here without defining [t],
+   * but defining fields in an interface seems very wrong */
+  Treasury t;
+  transaction do_stuff(t.Money m) returns t.Money;
+}
+
+external contract C {
+  /* We could abstract away the actual field [t], but then we have types
+   * dependent on entire expressions, which seems problematic in general */
+  transaction do_stuff(get_treasury().Money m) returns get_treasury().Money;
+  function get_treasury() returns Treasury;
+}
+
+external contract C {
+  /* the particular type [t.Money] could also be made a sort of type member,
+   * but this requires support for arbitrary type members, and a way of saying
+   * that a type member satisfies the interface  */
+  type t_Money implements Money;
+  transaction do_stuff(t_Money m) returns t_Money;
+}
+~~~~
+
+An additional concern: although soundness doesn't appear to be an issue for Option 3 at the moment, it may become an issue if we add other complex language features like inheritance, subtyping, etc.
