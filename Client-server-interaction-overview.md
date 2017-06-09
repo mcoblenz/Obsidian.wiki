@@ -17,7 +17,7 @@ When building for a server, the result is a jar file with one class per contract
 
 In addition, the main class includes:
 - a "main" method that:
- 1. Reads current contract state from disk (if available)
+ 1. Invokes the generated class's constructor; reads current contract state from disk (if available).
  2. Opens a socket and listens for connections from clients (it eventually invokes `ChaincodeBaseMock.start()`, which repeatedly calls `handleRequest()`)
  3. Saves the current state to disk.
 - A `run()` method, which is invoked by handleRequest() and dispatches each request to the appropriate transaction implementation
