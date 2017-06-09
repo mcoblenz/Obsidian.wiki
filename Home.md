@@ -8,4 +8,4 @@ So far this is a place for discussion of various questions in the design of the 
 - [[Path-Dependent Types|Path-Dependent-Types]]
 
 ### Compiler and runtime architecture ###
-- [[Client-server interaction overview|client-server]]
+- [[Client-server interaction overview|Client-server-interaction-overview]]
