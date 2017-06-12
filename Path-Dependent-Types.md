@@ -224,6 +224,8 @@ contract C {
 }
 ~~~~
 
+Indeed, this may be necessary in order to faithfully represent a contract via an interface.
+
 * If the cases where we want path dependent types coincide with the cases where we want to limit construction, we may combine these two concepts. For example:
 
 ~~~~
@@ -233,7 +235,7 @@ contract C {
 }
 ~~~~
 
-The above code might make the precise type of `R` dependent on `C`, while also disallowing construction of `c.R` outside of the contract `c`.
+The above code might make the precise type of `R` dependent on `C`, while also disallowing construction of `c.R` outside of transactions on `c`. Circumstantially, it seems like these two concepts often align, in that the motivation for making `R` dependent on the value of `c : C` seems primarily to prevent another instance `c' : C` from forging instances of `c.R`: but if `c.R` could be constructed freely anyways (i.e. if construction wasn't limited to the transactions of `c`) then the restrictions introduced by dependently typing `R` wouldn't make any substantial difference.
 
 # Informal Evaluation
 Option 2 is strictly more capable than Option 1, so there's little reason to select Option 1, unless we find that the assumptions made in Option 2 to generate checks are confusing for users.
@@ -252,21 +254,23 @@ contract C {
 but, when viewed from an interface:
 
 ~~~~
-external contract C {
+interface C {
   /* [t.Money] doesn't make sense here without defining [t],
-   * but defining fields in an interface seems very wrong */
+   * but defining fields in an interface seems wrong */
   Treasury t;
   transaction do_stuff(t.Money m) returns t.Money;
 }
 
-external contract C {
+interface C {
   /* We could abstract away the actual field [t], but then we have types
-   * dependent on entire expressions, which seems problematic in general */
+   * dependent on entire expressions, which seems problematic in the general
+   * case: e.g. it's not clear from the definition below that [get_treasury]
+   * will return the same thing every time */
   transaction do_stuff(get_treasury().Money m) returns get_treasury().Money;
   function get_treasury() returns Treasury;
 }
 
-external contract C {
+interface C {
   /* the particular type [t.Money] could also be made a sort of type member,
    * but this requires support for arbitrary type members, and a way of saying
    * that a type member satisfies the interface  */
@@ -275,4 +279,4 @@ external contract C {
 }
 ~~~~
 
-An additional concern: although soundness doesn't appear to be an issue for Option 3 at the moment, it may become an issue if we add other complex language features like inheritance, subtyping, etc.
+An additional concern: although soundness doesn't appear to be an issue for Option 3 at the moment, it may become an issue if we add other complex language features like inheritance, etc. 
