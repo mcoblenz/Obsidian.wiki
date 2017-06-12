@@ -6,6 +6,7 @@ So far this is a place for discussion of various questions in the design of the 
 - [[State transitions|state-transitions]]
 - [[Linearity|linearity]]
 - [[Path-Dependent Types|Path-Dependent-Types]]
+- [[Permission System Details|Permission-System]]
 
 ### Compiler and runtime architecture ###
 - [[Client-server interaction overview|Client-server-interaction-overview]]
