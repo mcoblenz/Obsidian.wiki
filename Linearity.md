@@ -26,3 +26,13 @@ Options include:
 1. Contract ownership: an object is declared to be "owned" by instances of a particular type. Only code statically in the owning contract may instantiate the owned contract.
 2. Path dependent ownership: extends type ownership with [[path dependent types|Path-Dependent-Types]]. When an object instantiates a resource, the resource is not interchangeable with other resources created by other instances of the owning contract.
 3. Off-chain only: resources must be created off the blockchain (i.e. in a client). This approach is likely too restrictive. For example, consider a virtual currency that needs to control inflation, etc. by printing virtual currency at a programmatically-determined rate.
+
+### Destruction of linear resources ###
+Options include:
+0. Strictest possible: use a static analysis to try to prove that resources are never permanently "lost" inside contracts.
+1. Each owner of a linear resource can retire them in implementation-dependent ways. For example, they could declare a container to hold "dead" instances, and then have no code that removes instances from the container.
+2. Obsidian could provide a built-in container (the "trash") that takes a supertype of all resources. The container would have a `put` method but no `get` method.
+3. Unrestricted destruction would defeat a big part of the point of linearity, but I'm including this option here just for completeness.
+
+### Ownership transfer and residual access ###
+In an ownership model, ownership transfer occurs when a linear object is passed by method invocation. 
