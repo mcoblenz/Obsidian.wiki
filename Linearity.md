@@ -11,6 +11,7 @@ In traditional OOP languages, references to important resources can be dropped, 
 - What user-visible name should we use for linearity?
 - Who can create a linear resource?
 - Who can destroy a linear resource?
+- What happens to an owning reference after ownership is given away? What can be done with the residual?
 - Under what circumstances can a resource be mutated?
 - Under what circumstances is typestate available?
 
@@ -20,6 +21,21 @@ In traditional OOP languages, references to important resources can be dropped, 
 The relationship with ownership types is potentially a cause for confusion among readers of our papers, but we can clarify this in the text. Ownership types are not in sufficiently broad use that this is likely to confuse any real users.
 
 We should reserve `managed` for a separate (future) feature, in which some kind of registry tracks who owns each instance of a given resource.
+
+### Restrictions on types ###
+For a given resource object, there may be two kinds of references:
+1. Owning references
+2. Unowning references (that is, references to an object to which there is some other owning reference).
+What names do we give these? The latter will exist as a result of ownership transfer of an owned reference, but may also occur in other cases.
+
+### Restrictions on transaction arguments ###
+1. By default, passing linear resources is an ownership transfer.
+2. An argument might specify that it takes an unowned reference. Owned references are presumably subtypes of unowned references and could be passed to an argument that did not require ownership. Should these be supported? If so, what should they be called?
+3. An argument might require an owned reference but then transfer ownership back after returning (`borrowed`).
+
+### Restrictions on transaction return types ###
+1. The returned reference might be an owning reference (default).
+2. The returned reference might be a non-owning reference. Do we actually support that? If so, what is the keyword designating it?
 
 ### Creation of linear resources ###
 Options include:
@@ -36,3 +52,64 @@ Options include:
 
 ### Ownership transfer and residual access ###
 In an ownership model, ownership transfer occurs when a linear object is passed by method invocation. 
+
+## Examples ##
+Some transactions are abbreviated to show just the interfaces.
+
+### Example 1: simple ownership transfer ###
+````
+resource contract Money {…}
+contract Bank {
+    transaction deposit (Money m); // takes ownership of argument
+    transaction withdraw (int amount) returns Money;
+}
+````
+
+### Example 2: need unowned references ###
+````
+resource contract Money {…}
+resource contract LotteryTicket {…}
+
+contract Lottery {
+    transaction buyTicket (Money m) returns LotteryTicket;
+    
+    // checking whether a ticket won does not transfer ownership, but borrowing would work here too
+    transaction checkWon (unowned LotteryTicket t) returns boolean; 
+    
+    transaction redeemTicket (LotteryTicket t) returns Money; // returns zero-value Money if ticket did not win
+}
+````
+
+### Example 3: resource creation ###
+````
+resource contract Money {…}
+resource contract LotteryTicket {…}
+
+contract Lottery {
+    Money pool;
+    
+    transaction buyTicket (Money m) returns LotteryTicket {
+        // <check to make sure m is the right amount; otherwise, throw an exception>
+        pool = pool.merge(m);
+        
+        // Without path-dependent types, t could be redeemed in the wrong instance of Lottery!
+        LotteryTicket t = new LotteryTicket();
+        return t;
+    }
+}
+````
+
+### Example 4: improper usage of unowned references
+````
+resource contract Money {…}
+resource contract LotteryTicket {…}
+
+contract Lottery {
+    Money pool;
+    
+    transaction buyTicket (Money m) returns LotteryTicket {
+        pool = pool.merge(m);
+        sendMoney(m); // COMPILE ERROR: m is an unowned reference
+    }
+}
+````
