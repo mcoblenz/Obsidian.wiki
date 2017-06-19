@@ -209,6 +209,45 @@ contract C {
 }
 ~~~~
 
+## Options
+There are various design questions to consider here. 
+### Subtyping ###
+````
+contract Client {
+    Bank b1 = new Bank();
+    Bank b2 = new Bank();
+    b1.Money m1 = b1.withdraw(1); // OK
+    Money m = m1; // *Is this allowed? Is Money a supertype of b1.Money?*
+    b2.deposit(m1); // COMPILE ERROR: b1.Money is not convertible to b2.Money
+    b2.deposit(m); // COMPILE ERROR: Money is not convertible to b2.Money
+}
+````
+
+### Ownership
+The examples above use scoping to denote path dependency. I (mcoblenz) prefer to do this more explicitly so that inner contracts can be used for types that are not path-dependent.
+
+Here, `resource contract A owned by B` specifies that each B has a distinct type A.
+````
+resource contract Money owned by Bank;
+contract Bank {
+    transaction deposit (Money m);
+    transaction withdraw (int amount) returns Money;
+}
+````
+
+The approach below specifies the path dependency at the use of the type, admitting non-path-dependent uses of the Money type:
+````
+resource contract Money;
+contract Bank {
+    dependent type BankMoney is kind of Money;
+
+    transaction deposit (BankMoney m);
+    transaction withdraw (int amount) returns BankMoney;
+    transaction exchange (Money m) returns BankMoney; // takes any kind of money and converts it to BankMoney
+}
+````
+
+
 # Orthogonal Issues/Extensions
 
 * contracts could have arbitrary type members, not just ones that are defined inside the contract. For example:
