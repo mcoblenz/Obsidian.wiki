@@ -99,7 +99,34 @@ contract Lottery {
 }
 ````
 
-### Example 4: improper usage of unowned references
+### Example 4: resource creation restrictions ###
+The restrictions interact closely with the path-dependency design questions. The questions of destruction are likely parallel to creation (except for issues of the Trash) and therefore probably not worth enumerating separately.
+````
+resource contract Money {…}
+
+contract Bank {
+    dependent type BankMoney is kind of Money;
+    
+    transaction printMoney() returns BankMoney {
+        return new BankMoney();
+    }
+    
+    transaction printOtherMoney (Bank otherBank) returns otherBank.BankMoney {
+        // In commonly-used OOP languages, the equivalent to this might be allowed. But it seems clear that this should be rejected.
+        // e.g. in Java and C++, instances of classes can see each other's private fields.
+        return new otherBank.BankMoney(); // COMPILE ERROR: can't create new otherBank.BankMoney outside otherBank
+    }
+}
+
+contract Client {
+    Bank b = new Bank();
+    b.BankMoney m = new b.BankMoney(); // COMPILE ERROR: cannot create new b.Money outside  b
+}
+````
+
+
+
+### Example 5: improper usage of unowned references
 ````
 resource contract Money {…}
 resource contract LotteryTicket {…}
@@ -113,3 +140,5 @@ contract Lottery {
     }
 }
 ````
+
+
