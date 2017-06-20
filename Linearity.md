@@ -53,6 +53,15 @@ Options include:
 ### Ownership transfer and residual access ###
 In an ownership model, ownership transfer occurs when a linear object is passed by method invocation. 
 
+### Mutability and typestate guarantees ###
+The holder of a reference to an object whose state is mutable though other references cannot have typestate guarantees regarding that object. Thus, we have the following approaches:
+1. Typestate is only available when the compiler can prove that the object is uniquely referenced.
+2. Typestate is only available when the compiler can prove that the object is immutable or uniquely referenced.
+3. Add immutability declarations to the language. Typestate is only available when the compiler can prove that the object is declared immutable or is uniquely referenced.
+4. Distinguish between mutability within states and state changes when doing any of the above options.
+5. Permit dynamic freezing in a particular subset of states; provide matching typestate guarantees (this is safe because of dynamic enforcement).
+
+
 ## Examples ##
 Some transactions are abbreviated to show just the interfaces.
 
@@ -140,5 +149,4 @@ contract Lottery {
     }
 }
 ````
-
 
