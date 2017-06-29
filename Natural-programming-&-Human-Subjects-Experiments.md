@@ -19,6 +19,9 @@ http://classes.engr.oregonstate.edu/eecs/fall2015/cs519-001/Controlled.pdf
 Steve Easterbrook, Janice Singer, Margaret-Anne Storey, and Daniela Damian. "Selecting empirical methods for software engineering research." Guide to advanced empirical software engineering (2008): 285-311.
 http://www.csri.utoronto.ca/~sme/papers/2007/SelectingEmpiricalMethods.pdf
 
+Per Runeson and Martin Höst. "Guidelines for conducting and reporting case study research in software engineering." Empirical software engineering 14, no. 2 (2009): 131-164.
+http://portal.research.lu.se/portal/files/2838283/1276782.pdf
+
 ## Natural Programming ##
 
 Brad A. Myers, John F. Pane and Andy Ko, "Natural Programming Languages and Environments". Communications of the ACM. (special issue on End-User Development). Sept, 2004, vol. 47, no. 9. pp. 47-52.
