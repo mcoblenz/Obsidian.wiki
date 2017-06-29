@@ -18,24 +18,6 @@ Design, using pseudocode, a system to handle escrow agreements. You can make the
 - Both the buyer and seller have some sort of account that holds money
 - The only term of the agreement is that the house must pass an inspection, and you have a function called inspectHouse that returns true if a given house passes the inspection, and false otherwise.
 
-# Voter Registration
-
-You are tasked with designing a voter registration system for a small democratic nation. Every citizen of this country has a valid ID card with a corresponding number. The country maintains a ledger of the ID numbers of all citizens. The process of registering to vote is as follows:
-
-- A citizen who is not registered to vote can fill out and submit a registration application with certain pertinent information (e.g. name, address, age, ID number, etc.)
-- On application the citizen can choose to register with one of the parties, party #1 or party #2, or to not register with a party. 
-- The application is then processed, in order to ascertain that the citizen meets all the requirements necessary in order to vote (e.g. they are old enough, have lived in the country for long enough, aren't a felon, etc.). While the application is being processed, the citizen cannot vote, and they cannot submit another application. 
-- Once an application has been processed, the citizen either accepted or rejected. If they are accepted, they are able to vote in national elections. If they chose to register with a political party, they are also able to vote in elections specific to that party. A citizen who has been accepted is not able to submit a new registration application. 
-- If a citizen was rejected, they are not able to vote in any elections, and they are only able to submit a new registration application if they submit it with an affidavit.
-
-## Part 1
-
-Describe using words and drawings how you would design a program that allows citizens to submit an application and takes appropriate action based on the current status of that citizen. 
-
-## Part 2
-
-This nation has a major nationwide election once per year. In the interest of fairness and security, it is important that each eligible citizen is able to vote once and exactly once. Explain how you would devise a program to handle the voting process that ensures that citizens who have not yet voted are able to, and citizens who have already voted are not able to. 
-
 # Treasury/Money
 
 Suppose we have a program with treasuries and money, where you can withdraw money from and deposit money into a treasury. We want the money in this program to reflect our intuitive assumptions about how we use and exchange actual money. For instance, each treasury should have its own currency--that is, given treasury1 and treasury2, you should not be able to withdraw money from treasury1 and deposit it into treasury2. Furthermore, you should be able to use money in programs to obtain other things--that is, you should be able to make transactions with money--and a program should be able to specify that it only accepts the money of a particular treasury, or that it accepts money from any treasury. 
