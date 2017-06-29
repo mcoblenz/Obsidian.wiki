@@ -31,7 +31,7 @@ Redesign your system to include the specific states and state transitions shown 
 
 ## Part 3
 
-Here is, broadly, what an implementation of this system may look like in Obsidian. This implementation defines states and transactions, but some parts are still missing--in particular, transitions between states. Your task here is to add state transitions to this code. You may write them wherever and however makes most sense for the design of the program. The result of calling submitApplication should be that the citizen is in either the CanVote or CannotVote state. 
+Here is, broadly, what an implementation of this system may look like in Obsidian. This implementation defines states and transactions, but some parts are still missing--in particular, transitions between states in the Citizen contract. Your task here is to add state transitions to this code. You may write them wherever and however makes most sense for the design of the program. The result of calling submitApplication should be that the citizen is in either the CanVote or CannotVote state. 
 
 ```
 contract RegApplication {
