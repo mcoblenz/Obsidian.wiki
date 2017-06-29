@@ -12,6 +12,10 @@ The readings listed with those chapters are the most relevant, especially chapte
 Brad A. Myers, Andrew J. Ko, Thomas D. LaToza, and YoungSeok Yoon. "Programmers Are Users Too: Human-Centered Methods for Improving Programming Tools," IEEE Computer, Special issue on UI Design, 49, issue 7, July, 2016, pp. 44-52.
 http://www.cs.cmu.edu/~natprog/papers/IEEE-Computer-07503516.pdf
 
+## General guidance on conducting behavioral research in software engineering ##
+Andrew J. Ko, Thomas D. Latoza, and Margaret M. Burnett. "A practical guide to controlled experiments of software engineering tools with human participants." Empirical Software Engineering 20.1 (2015)
+http://classes.engr.oregonstate.edu/eecs/fall2015/cs519-001/Controlled.pdf 
+
 ## Natural Programming ##
 
 Brad A. Myers, John F. Pane and Andy Ko, "Natural Programming Languages and Environments". Communications of the ACM. (special issue on End-User Development). Sept, 2004, vol. 47, no. 9. pp. 47-52.
@@ -22,6 +26,8 @@ http://www.cs.cmu.edu/~natprog/papers/Ellis2007FactoryUsability.pdf
 
 Jeffrey Stylos, Brad A. Myers. "The Implications of Method Placement on API Learnability," Sixteenth ACM SIGSOFT Symposium on Foundations of Software Engineering (FSE 2008). Atlanta, GA, November 9-14, 2008. 105-112.
 http://www.cs.cmu.edu/~NatProg/papers/FSE2008-p105-stylos.pdf
+
+
 
 
 
