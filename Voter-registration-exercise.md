@@ -23,6 +23,5 @@ Do not worry about writing code that resembles any particular language--we want 
 
 ## Part 2 
 
-One possible approach to solving this problem is using states. Here is an example how a state diagram for this program may look: 
-
+One possible approach to solving this problem is using states. Here is an example of what a state diagram for this program may look: 
 
