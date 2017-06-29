@@ -10,3 +10,5 @@ So far this is a place for discussion of various questions in the design of the 
 
 ### Compiler and runtime architecture ###
 - [[Client-server interaction overview|Client-server-interaction-overview]]
+
+### Potential study tasks ###
