@@ -8,7 +8,7 @@ Consider a program that handles escrow agreements between two parties--say, for 
 
 ## Part 1
 
-Describe using words and/or pictures how you would design a program to handle this system, including what tools/abilities you would need to do so. 
+Describe using words and drawings how you would design a program to handle this system. 
 
 ## Part 2
 
@@ -30,7 +30,7 @@ You are tasked with designing a voter registration system for a small democratic
 
 ## Part 1
 
-Describe how you would design a program that allows citizens to submit an application and takes appropriate action based on the current status of that citizen. State if there are any tools/abilities that would be useful or necessary to have in a language in order to accomplish this. 
+Describe using words and drawings how you would design a program that allows citizens to submit an application and takes appropriate action based on the current status of that citizen. 
 
 ## Part 2
 
@@ -38,23 +38,20 @@ This nation has a major nationwide election once per year. In the interest of fa
 
 # Treasury/Money
 
-Suppose we have a program with Treasuries and a Money. A Treasury has a Money field, and functions to withdraw Money and deposit Money. We want this Money object to reflect out intuitive assumptions about how we use and exchange actual money. For instance, each Treasury should have its own currency--that is, given treasury1 and treasury2, you should not be able to withdraw money from treasury1 and deposit it into treasury2. Furthermore, you should be able to use money in programs to obtain other objects--that is, you should be able to make transactions with Money--and a program should be able to specify that it only accepts the Money of a particular treasury, or that it accepts Money objects from any Treasury. 
+Suppose we have a program with treasuries and money, where you can withdraw money from and deposit money into a treasury. We want the money in this program to reflect our intuitive assumptions about how we use and exchange actual money. For instance, each treasury should have its own currency--that is, given treasury1 and treasury2, you should not be able to withdraw money from treasury1 and deposit it into treasury2. Furthermore, you should be able to use money in programs to obtain other things--that is, you should be able to make transactions with money--and a program should be able to specify that it only accepts the money of a particular treasury, or that it accepts money from any treasury. 
 
-- How could we ensure that each Treasury has its own Money?
+- How could we ensure that each treasury has its own kind of money?
 - Where and how should money be created?
-- What should happen to a Money object after it is used in a transaction?
-- Are there any specific tools/abilities in a language could would make it easier to handle this situation? 
+- What should happen to money after it is used in a transaction?
 - How would you describe the relationship between Treasury and Money? Be as specific as possible. 
 
 # Lottery Ticket
 
-Suppose that this program also has a Lottery object and a LotteryTicket object. A Lottery object has functions to buy a LotteryTicket in exchange for Money, to check whether a LotteryTicket won, and to redeem a winning LotteryTicket for Money. Following our intuitive notions of how a lottery ticket should work, you should only be able to redeem a winning LotteryTicket if it belongs to you (that is, you are the one who bought it), but anyone can check that a LotteryTicket won, regardless of whether they own the LotteryTicket.
+Suppose that this program also has a lottery that sells lottery tickets for a set amount of money. The lottery allows you to to check whether a lottery ticket has won, and to redeem a winning lottery ticket for money. Following our intuitive notions of how a lottery ticket should work, you should only be able to redeem a winning lottery ticket if it belongs to you (that is, you are the one who bought it), but anyone can check that a lottery ticket won, regardless of whether they own the lottery ticket.
 
-- How can we implement this notion of ownership in this program?
-- What should the parameters be of the checkTicket function and the redeemTicket function?
-- Are there any specific tools/abilities in a language could would make it easier to handle this situation? 
-- What should happen to a LotteryTicket after it is redeemed?
-- How would you describe the relationship between Lottery and LotteryTicket? Be as specific as possible.
+- How can we handle this notion of ownership in this program?
+- What should happen to a lottery ticket after it is redeemed?
+- How would you describe the relationship between a lottery and a lottery ticket?
 
 # Reading Exercise
 
@@ -68,8 +65,8 @@ main contract Test1 {
     }
 
     transaction u(int y) {
-    ->S1({z = y});
-    v();
+        ->S1({z = y});
+        v();
 
     }
     
