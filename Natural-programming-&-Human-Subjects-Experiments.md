@@ -16,7 +16,7 @@ http://www.cs.cmu.edu/~natprog/papers/IEEE-Computer-07503516.pdf
 Andrew J. Ko, Thomas D. Latoza, and Margaret M. Burnett. "A practical guide to controlled experiments of software engineering tools with human participants." Empirical Software Engineering 20.1 (2015)
 http://classes.engr.oregonstate.edu/eecs/fall2015/cs519-001/Controlled.pdf 
 
-SteveEasterbrook, Janice Singer, Margaret-Anne Storey, and Daniela Damian. "Selecting empirical methods for software engineering research." Guide to advanced empirical software engineering (2008): 285-311.
+Steve Easterbrook, Janice Singer, Margaret-Anne Storey, and Daniela Damian. "Selecting empirical methods for software engineering research." Guide to advanced empirical software engineering (2008): 285-311.
 http://www.csri.utoronto.ca/~sme/papers/2007/SelectingEmpiricalMethods.pdf
 
 ## Natural Programming ##
