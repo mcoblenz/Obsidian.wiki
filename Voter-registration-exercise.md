@@ -77,7 +77,6 @@ contract Citizen {
     state Processing {
         Application app;
 
-
         transaction processApplication() {
             bool canVote = false;
             // In this transaction we access the ledger and check whether the name, age,
