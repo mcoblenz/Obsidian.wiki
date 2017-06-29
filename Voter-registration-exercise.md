@@ -16,7 +16,7 @@ Describe using words and drawings how you would design a program that allows cit
 
 Design, using pseudocode, a system to handle voter registration. You can make the following assumptions:
 - There is a ledger of the names and ID numbers of all citizens, which you (the developer of the program) have access to. 
-- On the registration form, a citizen fills in their name, date of birth, and ID number.
+- On the registration form, a citizen fills in their name, age, ID number, and which party they want to register with--party #1 or party #2.
 - The only criteria for being eligible to vote are that the citizen is over 18 and has a valid name and ID number. 
 
 Do not worry about writing code that resembles any particular language--we want to see the kind of code you would want to be able to write. The goal here is to see how people naturally go about solving problems like this.
@@ -25,3 +25,105 @@ Do not worry about writing code that resembles any particular language--we want 
 
 One possible approach to solving this problem is using states. Here is an example of what a state diagram for this program may look: 
 
+PICTURE GOES HERE
+
+Redesign your system to include the specific states and state transitions shown in this diagram. State-specific actions should only be possible in the appropriate state--for instance, you should only be able to access/use the information in the ledger of citizens while you are in the processing state.
+
+## Part 3
+
+Here is, broadly, what an implementation of this system may look like in Obsidian. This implementation defines states and transactions, but some parts are still missing--in particular, transitions between states. Your task here is to add state transitions to this code. You may write them wherever and however makes most sense for the design of the program. The result of calling submitApplication should be that the citizen is in either the CanVote or CannotVote state. 
+
+```
+contract RegApplication {
+    string name;
+    int age;
+    int idNum;
+    int whichParty;
+
+    RegApplication(string name, int age, int idNum) {
+        this.name = name;
+        this.age = age;
+        this.idNum = idNum;
+    }
+
+    transaction getAge() returns int {
+        return this.age;
+    }
+
+    transaction getIdNum() returns int {
+        return idNum
+    }
+
+    transaction getWhichParty() returns int {
+        return this.whichParty;
+    }
+}
+
+contract Citizen {
+
+    Citizen() {
+
+    }
+
+    state Unregistered {
+
+        transaction submitApplication(string name, int age, int idNum, int whichParty) {
+            RegApplication app = new RegApplication(name, age, idNum, whichParty);
+
+
+        }
+    }
+
+    state Processing {
+        Application app;
+
+
+        transaction processApplication() {
+            bool canVote = false;
+            // In this transaction we access the ledger and check whether the name, age,
+            // and ID number listed on app are valid. If they are, canVote is set to true.
+
+            if (canVote) {
+
+            } else {
+
+            }
+        }
+    }
+
+    state CanVote {
+        Application app;
+
+        transaction checkParty() {
+        //assume that if they listed a number besides 1 or 2 it means they chose not to register with a party
+           if (app.getWhichParty == 1) {
+
+           } else if (app.getWhichParty == 2) {
+
+           }
+        }
+
+        state Party1 {
+
+        }
+
+        state Party2 {
+
+        }
+    }
+
+    state CannotVote {
+
+        transaction submitApplicationWithAppeal(string name, int age, int idNum, int whichParty, string appeal) {
+            bool canAppeal;
+            //in this transaction, we process the appeal. If the appeal is approved, canAppeal is set to true,
+            //and the application can be processed;
+            if (canAppeal) {
+                RegApplication app = new RegApplication(name, age, whichParty);
+
+            }
+        }
+
+    }
+}
+```
