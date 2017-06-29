@@ -59,7 +59,7 @@ Suppose that this program also has a Lottery object and a LotteryTicket object. 
 # Reading Exercise
 
 Consider the following Obsidian code:
-
+```
 main contract Test1 {
    int x;
 
@@ -89,9 +89,8 @@ main contract Test1 {
         }
 
     }
-
 }
-
+```
 Suppose you have an instance of the Test1 contract called tst1. 
 What do think the result be of calling tst1.u(9)? 
 What will the result be of calling tst1.w() after that?
