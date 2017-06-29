@@ -127,3 +127,84 @@ contract Citizen {
     }
 }
 ```
+## Part 4
+
+Provided below are several different options for writing state transitions in Obsidian. Which of them makes the most sense to you/which do you like most? Is there anything confusing about any of them? Can you see any problems/confusing situations arising with any of these options?
+
+### Option 1
+```
+contract C {
+  state Start {
+    transaction t(money m) {
+      this <- S1{m1 = m}
+          then toS2();
+    }
+  }
+
+  state S1 {
+    money m1;
+
+    transaction toS2() {
+      this <- S2{m2 = m1};
+    }
+  }
+
+  state S2 {
+    money m2;
+  }
+}
+```
+### Option 2 
+```
+contract C {
+  state Start {
+    transaction t(money m) {
+      ->S1(m)
+      // This is confusing; it looks like we should be in S1 after calling t(), but we are actually in S2!
+    }
+  }
+
+  state S1 {
+    money m1;
+    S1(money m) { // State constructor that builds in the behavior we wanted to implement in Start.t().
+      m1 = m;
+      ->S2();
+    }
+  }
+
+  state S2 {
+    money m2;
+    S2(money m) { // State constructor that builds in the behavior we wanted to implement in S1.S1().
+      m2 = m;
+    }
+  }
+}
+```
+### Option 3
+```
+contract C {
+  state Start {
+    transaction t(money m) {
+      ->S1({m1 = m})
+      in S1 {
+        // The runtime asserts that the state is S1 and either proceeds or throws an exception.
+        // In this case, we can actually eliminate the runtime check because we can prove statically the type is always C.S1.
+        ->S2({m2 = m1})
+      }
+      in S2 {
+        // Actually, we don't need to do anything in this case, but this is here as an example.
+      }
+      m = … // This code runs only if the current state is Start. This code happens to be unreachable (for which the compiler can give an error).
+    }
+  }
+
+  state S1 {
+    money m1;
+  }
+
+  state S2 {
+    money m2;
+  }
+}
+```
+
