@@ -1,6 +1,6 @@
 Below are 3 options for possible ways to write state transitions in Obsidian. All of these example contracts behave identically; the only difference is the code syntax. 
 
-# Option 1
+## Option 1
 ~~~~
 contract C {
   state Start {
@@ -25,7 +25,7 @@ contract C {
   }
 }
 ~~~~
-# Option 2
+## Option 2
 ~~~~
 contract C {
   state Start {
@@ -48,7 +48,7 @@ contract C {
   }
 }
 ~~~~
-# Option 3
+## Option 3
 ~~~~
 contract C {
   state Start {
