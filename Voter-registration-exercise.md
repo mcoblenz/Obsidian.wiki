@@ -154,38 +154,6 @@ contract C {
   }
 }
 ```
-```
-//EXAMPLE 2
-contract C {
-  state Start {
-    transaction t(money m, bool whichState) {
-      this <- S1{m1 = m, whichState = this.whichState}
-          then toS2();
-    }
-  }
-
-  state S1 {
-    money m1;
-    bool whichState;
-    
-    transaction toS2() {
-      if (whichState) {
-        this <- S2{m2 = m1};
-      } else {
-        this <- S3{m3 = m1};
-      }
-    }
-  }
-
-  state S2 {
-    money m2;
-  }
-  
-  state S3 {
-    money m3;
-  }
-}
-```
 ### Option 2 
 ```
 //EXAMPLE 1
@@ -212,42 +180,6 @@ contract C {
   }
 }
 ```
-```
-//EXAMPLE 2
-contract C {
-  state Start {
-    transaction t(money m, bool whichState) {
-      ->S1(m, whichState);
-    }
-  }
-
-  state S1 {
-    money m1;
-    S1(money m, bool whichState) {
-      m1 = m;
-      if (whichState) {
-        ->S2(m1);
-      } else {
-        ->S3(m1);
-      }
-    }
-  }
-
-  state S2 {
-    money m2;
-    S2(money m) {
-      m2 = m;
-    }
-  }
-
-  state S3 {
-    money m3;
-    S3(money m) {
-      m3 = m;
-    }
-  }
-}
-```
 ### Option 3
 ```
 \\EXAMPLE 1
@@ -267,35 +199,6 @@ contract C {
 
   state S2 {
     money m2;
-  }
-}
-```
-```
-\\EXAMPLE 2
-\\wait this doesn't really make sense
-contract C {
-  state Start {
-    transaction t(money m, bool whichState) {
-      ->S1{m1 = m}
-      in S1 {
-        if (whichState) {
-          ->S2{m2 = m1};
-        } else {
-          ->S3{m3 = m1};
-      }
-    }
-  }
-
-  state S1 {
-    money m1;
-  }
-
-  state S2 {
-    money m2;
-  }
-
-  state S3 {
-    money m3;
   }
 }
 ```
