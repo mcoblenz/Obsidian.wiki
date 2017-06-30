@@ -132,6 +132,7 @@ Provided below are several different options for writing state transitions in Ob
 
 ### Option 1
 ```
+//EXAMPLE 1
 contract C {
   state Start {
     transaction t(money m) {
@@ -153,19 +154,51 @@ contract C {
   }
 }
 ```
-### Option 2 
 ```
+//EXAMPLE 2
 contract C {
   state Start {
-    transaction t(money m) {
-      ->S1(m)
-      // This is confusing; it looks like we should be in S1 after calling t(), but we are actually in S2!
+    transaction t(money m, bool whichState) {
+      this <- S1{m1 = m, whichState = this.whichState}
+          then toS2();
     }
   }
 
   state S1 {
     money m1;
-    S1(money m) { // State constructor that builds in the behavior we wanted to implement in Start.t().
+    bool whichState;
+    
+    transaction toS2() {
+      if (whichState) {
+        this <- S2{m2 = m1};
+      } else {
+        this <- S3{m3 = m1};
+      }
+    }
+  }
+
+  state S2 {
+    money m2;
+  }
+  
+  state S3 {
+    money m3;
+  }
+}
+```
+### Option 2 
+```
+//EXAMPLE 1
+contract C {
+  state Start {
+    transaction t(money m) {
+      ->S1(m)
+    }
+  }
+
+  state S1 {
+    money m1;
+    S1(money m) { 
       m1 = m;
       ->S2();
     }
@@ -173,27 +206,58 @@ contract C {
 
   state S2 {
     money m2;
-    S2(money m) { // State constructor that builds in the behavior we wanted to implement in S1.S1().
+    S2(money m) { 
       m2 = m;
+    }
+  }
+}
+```
+```
+//EXAMPLE 2
+contract C {
+  state Start {
+    transaction t(money m, bool whichState) {
+      ->S1(m, whichState);
+    }
+  }
+
+  state S1 {
+    money m1;
+    S1(money m, bool whichState) {
+      m1 = m;
+      if (whichState) {
+        ->S2(m1);
+      } else {
+        ->S3(m1);
+      }
+    }
+  }
+
+  state S2 {
+    money m2;
+    S2(money m) {
+      m2 = m;
+    }
+  }
+
+  state S3 {
+    money m3;
+    S3(money m) {
+      m3 = m;
     }
   }
 }
 ```
 ### Option 3
 ```
+\\EXAMPLE 1
 contract C {
   state Start {
     transaction t(money m) {
       ->S1({m1 = m})
       in S1 {
-        // The runtime asserts that the state is S1 and either proceeds or throws an exception.
-        // In this case, we can actually eliminate the runtime check because we can prove statically the type is always C.S1.
         ->S2({m2 = m1})
       }
-      in S2 {
-        // Actually, we don't need to do anything in this case, but this is here as an example.
-      }
-      m = … // This code runs only if the current state is Start. This code happens to be unreachable (for which the compiler can give an error).
     }
   }
 
@@ -206,4 +270,32 @@ contract C {
   }
 }
 ```
+```
+\\EXAMPLE 2
+\\wait this doesn't really make sense
+contract C {
+  state Start {
+    transaction t(money m, bool whichState) {
+      ->S1{m1 = m}
+      in S1 {
+        if (whichState) {
+          ->S2{m2 = m1};
+        } else {
+          ->S3{m3 = m1};
+      }
+    }
+  }
 
+  state S1 {
+    money m1;
+  }
+
+  state S2 {
+    money m2;
+  }
+
+  state S3 {
+    money m3;
+  }
+}
+```
