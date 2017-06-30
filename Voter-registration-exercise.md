@@ -132,7 +132,6 @@ Provided below are several different options for writing state transitions in Ob
 
 ### Option 1
 ```
-//EXAMPLE 1
 contract C {
   state Start {
     transaction t(money m) {
@@ -156,7 +155,6 @@ contract C {
 ```
 ### Option 2 
 ```
-//EXAMPLE 1
 contract C {
   state Start {
     transaction t(money m) {
@@ -182,7 +180,6 @@ contract C {
 ```
 ### Option 3
 ```
-\\EXAMPLE 1
 contract C {
   state Start {
     transaction t(money m) {
