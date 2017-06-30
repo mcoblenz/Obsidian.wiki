@@ -5,7 +5,6 @@ Suppose we want to design a system that allows users to create and participate i
 - Anyone can purchase a lottery ticket for a set amount of money. A lottery ticket also has a random number between 0 and 100. If the lottery ticket's number is equal the lottery's number, that is a winning ticket. 
 - You can check whether a ticket is the winning ticket and redeem a winning lottery ticket for a set amount of money.
 - You can only redeem a lottery ticket from the lottery where you bought the ticket. For instance, if you buy a lottery ticket from lottery1, you cannot redeem your ticket from lottery2, even if that ticket's number matches the winning number of lottery2. 
-- Once someone has redeemed a winning ticket, the lottery is effectively over: you can still buy tickets, but there is no more money to be paid out to winner, so there would be no point to this. 
 
 # Part 1
 
