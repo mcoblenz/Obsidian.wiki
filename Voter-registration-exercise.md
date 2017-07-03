@@ -25,7 +25,9 @@ Do not attempt to write code that resembles any particular language. We want to 
 
 One possible approach to solving this problem is using states. Here is an example of what a state diagram for this program may look: 
 
-![](https://github.com/mcoblenz/Obsidian/blob/master/user_study_docs/VoterRegistrationDiagram.png)ystem to include the specific states and state transitions shown in this diagram. State-specific actions should only be possible in the appropriate state. For instance, you should only be able to access/use the information in the ledger of citizens while you are in the processing state.
+![](https://github.com/mcoblenz/Obsidian/blob/master/user_study_docs/VoterRegistrationDiagram.png)
+
+Redesign your system to include the specific states and state transitions shown in this diagram. State-specific actions should only be possible in the appropriate state. For instance, you should only be able to access/use the information in the ledger of citizens while you are in the processing state.
 
 ## Part 3
 
