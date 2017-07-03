@@ -132,74 +132,74 @@ contract Citizen {
 ```
 ## Part 4
 
-Provided below are several different options for writing state transitions in Obsidian. Which of them makes the most sense to you/which do you like most? Is there anything confusing about any of them? Can you see any problems/confusing situations arising with any of these options?
+Provided below are several different options for writing state transitions in Obsidian. Examine them and modify your code to use one of these options for state transitions. Which option did you pick, and why? Is there anything confusing about any of these options? Can you see any problems/confusing situations arising with any of them?
 
 ### Option 1
 ```
 contract C {
-  state Start {
-    transaction t(money m) {
-      this <- S1{m1 = m}
-          then toS2();
+    state Start {
+        transaction t(money m) {
+            this <- S1{m1 = m}
+              then toS2();
+        }
     }
-  }
 
-  state S1 {
-    money m1;
+    state S1 {
+        money m1;
 
-    transaction toS2() {
-      this <- S2{m2 = m1};
+        transaction toS2() {
+            this <- S2{m2 = m1};
+        }
     }
-  }
 
-  state S2 {
-    money m2;
-  }
-}
+    state S2 {
+        money m2;
+    }
+} 
 ```
 ### Option 2 
 ```
 contract C {
-  state Start {
-    transaction t(money m) {
-      ->S1(m)
+    state Start {
+        transaction t(money m) {
+            ->S1(m)
+        }
     }
-  }
 
-  state S1 {
-    money m1;
-    S1(money m) { 
-      m1 = m;
-      ->S2();
+    state S1 {
+        money m1;
+        S1(money m) { 
+            m1 = m;
+            ->S2();
+        }
     }
-  }
 
-  state S2 {
-    money m2;
-    S2(money m) { 
-      m2 = m;
+    state S2 {
+        money m2;
+        S2(money m) { 
+            m2 = m;
+        }
     }
-  }
 }
 ```
 ### Option 3
 ```
 contract C {
-  state Start {
-    transaction t(money m) {
-      ->S1({m1 = m})
-      in S1 {
-        ->S2({m2 = m1})
-      }
+    state Start {
+        transaction t(money m) {
+            ->S1({m1 = m})
+            in S1 {
+              ->S2({m2 = m1})
+            }
+        }
     }
-  }
 
-  state S1 {
-    money m1;
-  }
+    state S1 {
+        money m1;
+    }
 
-  state S2 {
-    money m2;
-  }
+    state S2 {
+        money m2;
+    }
 }
 ```
