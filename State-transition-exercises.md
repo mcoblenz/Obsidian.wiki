@@ -79,42 +79,42 @@ You are provided with an unfinished Obsidian contract below. Your task is to imp
 - 'a' calls transaction 'b'.
   - 'b' transitions to S2 if whichState1 is equal to true (with S2's x2 field equal to x1), and transitions to S3 otherwise (with S3's x3 field equal to x1). 
 - If you are in S2, call transaction c and return the resulting int. If you are in S3, call transaction d and return the resulting int. 
-Implement this transaction once using each style of state transition (so three times total). You can add additional code outside of transaction a if it is necessary. 
+Implement this transaction once using each style of state transition (so three times total). You can add additional code outside of transaction a if it is necessary. Places where you should add transitions are marked with //TODO.
 ~~~
-contract C {
-  state Start {
-    transaction a(int x, bool whichState) returns int {
-      //a returns c() if you are in S2, and d() if you are in S3.
-      //IMPLEMENT THIS
+main contract C {
+    state Start {
+        transaction a(int x, bool whichState) returns int {
+            //a returns c() if you are in S2, and d() if you are in S3.
+            //TODO
+        }
     }
-  }
 
-  state S1 {
-    int x1;
-    bool whichState1;
+    state S1 {
+        int x1;
+        bool whichState1;
 
-    transaction b() {
-      //IMPLEMENT THIS
+        transaction b() {
+            //TODO
+        }
     }
-  }
 
-  state S2 {
-    int x2;
+    state S2 {
+        int x2;
 
-    transaction c() returns int {
-      x2 = x2 * 2;
-      return x2;
+        transaction c() returns int {
+            x2 = x2 * 2;
+            return x2;
+        }
     }
-  }
 
-  state S3 {
-    int x3;
+    state S3 {
+        int x3;
 
-    transaction d() returns int {
-      x3 = x3 * 3;
-      returns x3;
+        transaction d() returns int {
+            x3 = x3 * 3;
+            return x3;
+        }
     }
-  }
 }
 ~~~
 Is there anything confusing about each of the styles of state transition? Which do you prefer, and why?
