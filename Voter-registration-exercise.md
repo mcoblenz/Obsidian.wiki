@@ -31,19 +31,20 @@ Redesign your system to include the specific states and state transitions shown 
 
 ## Part 3
 
-Here is, broadly, what an implementation of this system may look like in Obsidian. This implementation defines states and transactions, but transitions between states in the Citizen contract are still missing. Your task here is to add state transitions to this code. You may write them however makes most sense for the design of the program. The result of calling submitApplication should be that the citizen is in either the CanVote or CannotVote state. 
+Here is, broadly, what an implementation of this system may look like in Obsidian. This implementation defines states and transactions, but transitions between states in the Citizen contract are still missing. Your task here is to add state transitions to this code. You may write them however makes most sense for the design of the program. The result of calling submitApplication should be that the citizen is in either the CanVote or CannotVote state. Places where you may want to add state transitions are marked with //TODO
 
 ```
-contract RegApplication {
+contract Application {
     string name;
     int age;
     int idNum;
     int whichParty;
 
-    RegApplication(string name, int age, int idNum) {
+    Application(string name, int age, int idNum, int whichParty) {
         this.name = name;
         this.age = age;
         this.idNum = idNum;
+        this.whichParty = whichParty;
     }
 
     transaction getAge() returns int {
@@ -62,14 +63,15 @@ contract RegApplication {
 contract Citizen {
 
     Citizen() {
-      //FILL IN HERE
+      //TODO
+      
     }
 
     state Unregistered {
 
         transaction submitApplication(string name, int age, int idNum, int whichParty) {
-            RegApplication app = new RegApplication(name, age, idNum, whichParty);
-            //FILL IN HERE
+            Application app = new Application(name, age, idNum, whichParty);
+            //TODO
         }
     }
 
@@ -82,9 +84,10 @@ contract Citizen {
             // and ID number listed on app are valid. If they are, canVote is set to true.
 
             if (canVote) {
-                //FILL IN HERE
+                //TODO
+     
             } else {
-
+               //TODO
             }
         }
     }
@@ -94,15 +97,18 @@ contract Citizen {
 
         transaction checkParty() {
         //assume that if they listed a number besides 1 or 2 it means they chose not to register with a party
-           if (app.getWhichParty == 1) {
-               //FILL IN HERE    
-           } else if (app.getWhichParty == 2) {
+           if (app.getWhichParty() == 1) {
+               //TODO
+ 
+           }
 
+           if (app.getWhichParty() == 2) {
+               //TODO
            }
         }
 
         transaction submitApplication(string name, int age, int idNum, int whichParty) {
-            //FILL IN HERE: this transaction handles what happens if a citizen who is
+            //TODO: this transaction handles what happens if a citizen who is
             //registered to vote attempts to submit a new application.
             }
 
@@ -118,11 +124,9 @@ contract Citizen {
     state CannotVote {
 
         transaction submitApplication(string name, int age, int idNum, int whichParty) {
-            //FILL IN HERE: this transaction handles what happens if a citizen who is
+            //TODO: this transaction handles what happens if a citizen who is
             //ineligible to vote attempts to submit a new application.
-            }
         }
-
     }
 }
 ```
