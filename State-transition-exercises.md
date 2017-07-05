@@ -13,7 +13,7 @@ contract C {
         money x1;
         S1(int x) { // State constructor that builds in the behavior we wanted to implement in Start.t().
             x1 = x;
-            ->S2();
+            ->S2(x1);
         }
     }
 
