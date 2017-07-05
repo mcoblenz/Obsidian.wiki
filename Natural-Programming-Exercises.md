@@ -27,45 +27,6 @@ Suppose we have a program with treasuries and money, where you can withdraw mone
 - What should happen to money after it is used in a transaction?
 - How would you describe the relationship between Treasury and Money? Be as specific as possible. 
 
-# Reading Exercise
-
-Consider the following Obsidian code:
-```
-main contract Test1 {
-   int x;
-
-    Test1() {
-        this.x = 1;
-    }
-
-    transaction u(int y) {
-        ->S1({z = y});
-        v();
-
-    }
-    
-    transaction v(){
-        x = 17;
-    }
-
-    State S1 {
-        int z;
-        
-        transaction v() {
-            x = z;
-        }
-        
-        transaction w() {
-            x = 25;
-        }
-
-    }
-}
-```
-Suppose you have an instance of the Test1 contract called tst1. 
-What do think the result be of calling tst1.u(9)? 
-What will the result be of calling tst1.w() after that?
-
 # RSA Encryption
 
 The RSA encryption is a widely-used system of public key cryptography that involves generating a public and private key. Put simply, the idea behind RSA is that is very easy to multiply 2 primes together, but very hard, when given a number that is the product of 2 primes, to figure out what those primes are. The algorithm for key generation is as follows:
