@@ -8,7 +8,7 @@ Consider a program that handles escrow agreements between two parties--say, for 
 
 ## Part 1
 
-Describe using words and drawings how you would design a program to handle this system. 
+Describe, using words and drawings, how you would design a program to handle this system. 
 
 ## Part 2
 
