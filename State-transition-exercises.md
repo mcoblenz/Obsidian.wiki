@@ -79,7 +79,7 @@ You are provided with an unfinished Obsidian contract below. Your task is to imp
 - 'a' calls transaction 'b'.
   - 'b' transitions to S2 if whichState1 is equal to true (with S2's x2 field equal to x1), and transitions to S3 otherwise (with S3's x3 field equal to x1). 
 - If you are in S2 after calling 'b', 'a' calls transaction c and returns the resulting int. If you are in S3 after calling 'b', 'a' calls transaction d and returns the resulting int. 
-Implement this transaction once using each style of state transition (so three times total). You can add additional code outside of transaction a if it is necessary. Places where you should add transitions are marked with //TODO.
+Implement this transaction once using each style of state transition (so three times total). You can add additional code outside of transaction 'a' if it is necessary. Places where you should add transitions are marked with //TODO.
 ~~~
 main contract C {
     state Start {
