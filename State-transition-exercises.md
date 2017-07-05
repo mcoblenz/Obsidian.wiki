@@ -10,7 +10,7 @@ contract C {
     }
 
     state S1 {
-        money x1;
+        int x1;
         S1(int x) { // State constructor that builds in the behavior we wanted to implement in Start.t().
             x1 = x;
             ->S2(x1);
@@ -18,7 +18,7 @@ contract C {
     }
 
     state S2 {
-        money m2;
+        int x2;
         S2(int x) { // State constructor that builds in the behavior we wanted to implement in S1.S1().
             x2 = x;
         }
