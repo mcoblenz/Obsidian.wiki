@@ -12,4 +12,6 @@ So far this is a place for discussion of various questions in the design of the 
 - [[Client-server interaction overview|Client-server-interaction-overview]]
 
 ### Potential study tasks ###
-- [[Natural Programming Exercises|Natural Programming Exercises]]
+- [[Voter Registration Exercise|Voter-registration-exercise]]
+- [[Lottery Ticket Exercise|Lottery-ticket-exercise]]
+- [[State Transition Exercises|State-transition-exercises]]
