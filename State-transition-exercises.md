@@ -1,3 +1,44 @@
+# Reading Exercise
+
+Consider the following Obsidian code:
+```
+main contract Test1 {
+   int x;
+
+    Test1() {
+        this.x = 1;
+    }
+
+    transaction u(int y) {
+        ->S1({z = y});
+        v();
+
+    }
+    
+    transaction v(){
+        x = 17;
+    }
+
+    State S1 {
+        int z;
+        
+        transaction v() {
+            x = z;
+        }
+        
+        transaction w() {
+            x = 25;
+        }
+
+    }
+}
+```
+Suppose you have an instance of the Test1 contract called tst1. 
+What do think the result be of calling tst1.u(9)? 
+What will the result be of calling tst1.w() after that?
+
+# Programming Exercise
+
 Below are 3 options for possible ways to write state transitions in Obsidian. All of these example contracts behave identically; the only difference is the code syntax. 
 
 ## Option 1
