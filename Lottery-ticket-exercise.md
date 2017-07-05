@@ -10,7 +10,7 @@ Suppose we want to design a system that allows users to create and participate i
 
 Design, using pseudocode, a program to handle this lottery system. It is critical to the system that a lottery ticket can be redeemed only from the lottery where it was purchased. You can assume make the following assumptions: 
 
-- The creator and users have the lottery have accounts of some sort from which money can be withdrawn and deposited. 
+- The creator and users of the lottery have accounts of some sort from which money can be withdrawn and deposited. 
 - We have a simple way of generating a random winning number for the lottery and lottery tickets. 
 
 Do not worry about writing code that resembles any particular language--we want to see the kind of code you would want to be able to write. The goal here is to see how people naturally go about solving a problem like this.
@@ -20,7 +20,119 @@ Do not worry about writing code that resembles any particular language--we want 
 Suppose we also have a concept of ownership in our lottery system. If you buy a lottery ticket, the ticket belongs to you. You should only be able to redeem a winning lottery ticket if it belongs to you, but anyone can check whether a lottery ticket won. Answer the following questions:
 
 - How can we handle this notion of ownership in this program? 
-- What should happen to a lottery ticket after it is redeemed?
 - What would you call the relationship between a lottery and a lottery ticket?
 
 Modify your code from part 1 to account for these changes. 
+
+# Part 3
+
+We want to enforce some form of linearity in Obsidian. In essence, this means that we want to place restrictions upon the creation and destruction of objects: for special, linear resources (e.g. money, or lottery tickets), there are only certain places where such a resource can be created, and such a resource cannot be destroyed/lost accidentally. With this in mind, answer the following questions:
+
+- Where should lottery tickets be created?
+- What should happen to a lottery ticket after it is redeemed? Following from our intuitive notions of how lotteries work, you should only be able to redeem a ticket once. 
+
+# Part 4a
+
+Following some restrictions on gambling, we have the added condition that participants in the lottery may only have one lottery ticket at a time. We have begun to implement this in Obsidian with the following code: 
+
+~~~~
+contract LotteryPlayer {
+  state HasTicket {
+    //In this state, the lottery player is not able to purchase a ticket.
+    //They can get rid of their ticket either by redeeming it (if it is a winning ticket)
+    //or discarding it (in the transaction below.) 
+    
+    LotteryTicket ticket;
+    transaction discardTicket() {
+      ->NoTicket;
+    }
+  }
+
+  state NoTicket {
+    //In this state, the lottery player is able to purchase a ticket in exchange for money
+    transaction buyTicket(Money m) {
+      // The player obtains a lottery ticket called newTicket here. Suppose that 
+      // their obtaining this ticket respects our restrictions on resource creation.
+      ->HasTicket(ticket = newTicket);
+    }
+  }
+}
+~~~~
+However, this code does not correctly enforce linearity, since the field `ticket` is lost forever when the `discardTicket` transaction is invoked. Modify this code so that the lottery player may discard their ticket and transition to the NoTicket state, while still enforcing linearity. You may add code anywhere you think is necessary to accomplish this. 
+
+# Part 4b
+
+Provided below are several options for enforcing linearity in this situation. Which option do you prefer, and why? Is there anything confusing about any of these options? Can you see any problems/confusing situations arising with any of them?
+
+### Option 1
+~~~~
+contract LotteryPlayer {
+  state HasTicket {
+    LotteryTicket ticket;
+    transaction discardTicket() returns m {
+      Ticket ticket = ->NoTicket;
+      return ticket;
+    }
+  }
+
+  state NoTicket {
+    transaction buyTicket(Money m) {
+      //get a lottery ticket called newTicket
+      ->HasTicket(ticket = newTicket);
+    }
+  }
+}
+~~~~
+### Option 2
+~~~~
+contract LotteryPlayer {
+  state HasTicket {
+    LotteryTicket ticket;
+    transaction discardTicket() returns m {
+      ticket = this.ticket;
+      ->NoTicket;
+      return ticket;
+    }
+  }
+
+  state NoTicket {
+    transaction buyTicket(Money m) {
+      //get a lottery ticket called newTicket
+      ->HasTicket(ticket = newTicket);
+    }
+  }
+}
+~~~~
+In this system, reading from a field that's already missing is an error. To perform a state transition from `S1` to `S2`, all the owned fields of `S1` (that are not in `S2`) must be missing.
+### Option 3
+~~~~
+contract LotteryPlayer {
+  state HasTicket {
+    LotteryTicket ticket;
+    transaction discardTicket() returns Ticket {
+      LotteryTicket ticket_ret;
+      unpack {
+        ticket_ret = ticket;
+      } pack as NoTicket;
+      return ticket_ret;
+    }
+  }
+
+  state NoTicket {
+    transaction buyTicket(Money m) {
+      //get a lottery ticket called newTicket
+      unpack {
+      } pack as HasMoney(ticket = newTicket);
+    }
+  }
+}
+~~~~
+In general, a 'pack'/'unpack' statement works as follows:
+~~~~
+unpack {
+  /* If [this] was in state [S1], and [S1] has fields [f_1, ..., f_n], then
+   * these fields will be locally in scope for the duration of the block */
+  /* statements go here */
+} pack as S2(g_1 = x_1, ..., g_n = x_n)
+~~~~
+
