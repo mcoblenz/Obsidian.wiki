@@ -26,7 +26,7 @@ Modify your code from part 1 to account for these changes.
 
 ## Part 3
 
-We want to enforce some form of linearity in Obsidian. In essence, this means that we want to place restrictions upon the creation and destruction of certain objects (e.g. money, or lottery tickets) in order to avoid cheating/fraud/etc. There should only be certain places where such an object can be created, and such an object should not be destroyed/lost accidentally. With this in mind, answer the following questions:
+We want to enforce some form of linearity in Obsidian. In essence, this means that we want to place restrictions upon the creation and destruction of objects where there is a notion of ownership (e.g. money, or lottery tickets) in order to avoid cheating/fraud/etc. There should only be certain places where such an object can be created, and such an object should not be destroyed/lost accidentally. With this in mind, answer the following questions:
 
 - Where should lottery tickets be created?
 - What should happen to a lottery ticket after it is redeemed? Following from our intuitive notions of how lotteries work, you should only be able to redeem a ticket once. 
