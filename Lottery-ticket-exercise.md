@@ -6,7 +6,7 @@ Suppose we want to design a system that allows users to create and participate i
 - You can check whether a ticket is the winning ticket and redeem a winning lottery ticket for a set amount of money.
 - You can only redeem a lottery ticket from the lottery where you bought the ticket. For instance, if you buy a lottery ticket from lottery1, you cannot redeem your ticket from lottery2, even if that ticket's number matches the winning number of lottery2. 
 
-# Part 1
+## Part 1
 
 Design, using pseudocode, a program to handle this lottery system. It is critical to the system that a lottery ticket can be redeemed only from the lottery where it was purchased. You can assume make the following assumptions: 
 
@@ -15,7 +15,7 @@ Design, using pseudocode, a program to handle this lottery system. It is critica
 
 Do not worry about writing code that resembles any particular language--we want to see the kind of code you would want to be able to write. The goal here is to see how people naturally go about solving a problem like this.
 
-# Part 2
+## Part 2
 
 Suppose we also have a concept of ownership in our lottery system. If you buy a lottery ticket, the ticket belongs to you. You should only be able to redeem a winning lottery ticket if it belongs to you, but anyone can check whether a lottery ticket won. Answer the following questions:
 
@@ -24,14 +24,14 @@ Suppose we also have a concept of ownership in our lottery system. If you buy a 
 
 Modify your code from part 1 to account for these changes. 
 
-# Part 3
+## Part 3
 
 We want to enforce some form of linearity in Obsidian. In essence, this means that we want to place restrictions upon the creation and destruction of certain objects (e.g. money, or lottery tickets) in order to avoid cheating/fraud/etc. There should only be certain places where such an object can be created, and such an object should not be destroyed/lost accidentally. With this in mind, answer the following questions:
 
 - Where should lottery tickets be created?
 - What should happen to a lottery ticket after it is redeemed? Following from our intuitive notions of how lotteries work, you should only be able to redeem a ticket once. 
 
-# Part 4a
+## Part 4a
 
 We have added the condition that participants in the lottery may only have one lottery ticket at a time. We have begun to implement this in Obsidian with the following code: 
 
@@ -60,7 +60,7 @@ contract LotteryPlayer {
 ~~~~
 However, this code does not correctly enforce linearity, since the field `ticket` is lost forever when the `discardTicket` transaction is invoked. Modify this code so that the lottery player may discard their ticket and transition to the NoTicket state, while still enforcing linearity. You may add code anywhere you think is necessary to accomplish this. 
 
-# Part 4b
+## Part 4b
 
 Provided below are several options for enforcing linearity in this situation. Which option do you prefer, and why? Is there anything confusing about any of these options? Can you see any problems/confusing situations arising with any of them?
 
