@@ -10,7 +10,7 @@ Suppose we want to design a system that allows users to create and participate i
 
 Design, using pseudocode, a program to handle this lottery system. It is critical to the system that a lottery ticket can be redeemed only from the lottery where it was purchased. You can assume make the following assumptions: 
 
-- The creator and users of the lottery have accounts of some sort from which money can be withdrawn and deposited. 
+- The creator and players of the lottery have accounts of some sort from which money can be withdrawn and deposited. 
 - We have a simple way of generating a random winning number for the lottery and lottery tickets. 
 
 Do not worry about writing code that resembles any particular language--we want to see the kind of code you would want to be able to write. The goal here is to see how people naturally go about solving a problem like this.
@@ -26,14 +26,14 @@ Modify your code from part 1 to account for these changes.
 
 # Part 3
 
-We want to enforce some form of linearity in Obsidian. In essence, this means that we want to place restrictions upon the creation and destruction of objects: for special, linear resources (e.g. money, or lottery tickets), there are only certain places where such a resource can be created, and such a resource cannot be destroyed/lost accidentally. With this in mind, answer the following questions:
+We want to enforce some form of linearity in Obsidian. In essence, this means that we want to place restrictions upon the creation and destruction of certain objects (e.g. money, or lottery tickets) in order to avoid cheating/fraud/etc. There should only be certain places where such an object can be created, and such an object should not be destroyed/lost accidentally. With this in mind, answer the following questions:
 
 - Where should lottery tickets be created?
 - What should happen to a lottery ticket after it is redeemed? Following from our intuitive notions of how lotteries work, you should only be able to redeem a ticket once. 
 
 # Part 4a
 
-Following some restrictions on gambling, we have the added condition that participants in the lottery may only have one lottery ticket at a time. We have begun to implement this in Obsidian with the following code: 
+We have added the condition that participants in the lottery may only have one lottery ticket at a time. We have begun to implement this in Obsidian with the following code: 
 
 ~~~~
 contract LotteryPlayer {
