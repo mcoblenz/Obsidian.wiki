@@ -37,7 +37,7 @@ Suppose you have an instance of the Test1 contract called tst1.
 What do think the result be of calling tst1.u(9)? 
 What will the result be of calling tst1.w() after that?
 
-# Programming Exercise
+# Programming Exercise version 1
 
 Below are 3 options for possible ways to write state transitions in Obsidian. All of these example contracts behave identically; the only difference is the code syntax. 
 
@@ -120,7 +120,8 @@ You are provided with an unfinished Obsidian contract below. Your task is to imp
 - 'a' calls transaction 'b'.
   - 'b' transitions to S2 if whichState1 is equal to true (with S2's x2 field equal to x1), and transitions to S3 otherwise (with S3's x3 field equal to x1). 
 - If you are in S2 after calling 'b', 'a' calls transaction c and returns the resulting int. If you are in S3 after calling 'b', 'a' calls transaction d and returns the resulting int. 
-Implement this transaction once using each style of state transition (so three times total). You can add additional code outside of transaction 'a' if it is necessary. Places where you should add transitions are marked with //TODO.
+
+Implement these transaction once using each style of state transition (so three times total). You can add additional code outside of transactions 'a' and 'b' if it is necessary. Places where you should add transitions are marked with //TODO.
 ~~~
 main contract C {
     state Start {
@@ -159,3 +160,65 @@ main contract C {
 }
 ~~~
 Is there anything confusing about each of the styles of state transition? Which do you prefer, and why?
+
+# Programming Exercise version 2
+
+You are provided with an unfinished Obsidian contract for handling escrow agreements between two parties — in this case, the buyer and seller of a house. An agreement should work as follows:
+
+- The buyer and seller work out the terms of the agreement - that is, how much the buyer will pay for the house and under what conditions the sale will go through. In this case, suppose that the only term of the agreement is that the house passes an inspection, and that we have a function called inspectHouse that returns true if a given house passes the inspection, and false otherwise.
+- The buyer puts the money in an escrow account. Once it is there, neither the buyer nor the seller can access that money. The buyer can only put money in the escrow account once.
+- If the conditions of the agreement are met, the money in the escrow contract is released to the seller. If the conditions of the contract are not met, the money in the escrow contract is released back to the buyer. You can assume that the buyer and seller both have accounts of some sort from which it is easy to withdraw and deposit money. 
+
+Your task is to implement the makeAgreement and checkAgreementConditions transactions with the correct behavior.  Here is what these transactions should do: 
+
+- makeAgreement transitions to EscrowAccount, with EscrowAccount's m1 field equal to m. 
+- makeAgreement calls the transaction checkAgreement.
+     - If the conditions of the agreement are met (that is, if inspectHouse returns true), checkAgreement transitions to DealSuccess. Otherwise, checkAgreement transitions to DealFailure. 
+- If you are in DealSuccess after calling checkAgreement, call paySeller. If you are in DealFailure after calling checkAgreement call payBuyer. 
+
+Implement these transaction once using each style of state transition (so three times total). You can add additional code outside of the transactions if it is necessary. Places where you should add transitions are marked with //TODO.
+```
+main contract Escrow {
+    Account buyer;
+    Account seller;
+    House house;
+
+    state Start {
+
+        transaction makeAgreement(Money m){
+            //TODO
+        }
+    }
+
+    state EscrowAccount {
+        Money m1;
+
+        transaction inspectHouse(House house) returns bool {
+            bool passInspection;
+            //This transaction sets passInspection to true if the house
+            //passes the inspection, and false otherwise.
+            return passInspection;
+        }
+
+        transaction checkAgreement() {
+            //TODO:
+        }
+    }
+
+    state DealSuccess {
+        Money m2;
+
+        transaction paySeller() {
+            seller.deposit(m2);
+        }
+    }
+
+    state DealFailure {
+        Money m3;
+
+        transaction payBuyer()  {
+            buyer.deposit(m3);
+        }
+    }
+}
+```
