@@ -165,7 +165,7 @@ Is there anything confusing about each of the styles of state transition? Which 
 
 You are provided with an unfinished Obsidian contract for handling escrow agreements between two parties — in this case, the buyer and seller of a house. An agreement should work as follows:
 
-- The buyer and seller work out the terms of the agreement - that is, how much the buyer will pay for the house and under what conditions the sale will go through. In this case, suppose that the only term of the agreement is that the house passes an inspection, and that we have a function called inspectHouse that returns true if a given house passes the inspection, and false otherwise.
+- The buyer and seller work out the terms of the agreement - that is, how much the buyer will pay for the house and under what conditions the sale will go through. In this case, suppose that the only term of the agreement is that the house passes an inspection, and that we have a transaction called inspectHouse that returns true if a given house passes the inspection, and false otherwise.
 - The buyer puts the money in an escrow account. Once it is there, neither the buyer nor the seller can access that money. The buyer can only put money in the escrow account once.
 - If the conditions of the agreement are met, the money in the escrow contract is released to the seller. If the conditions of the contract are not met, the money in the escrow contract is released back to the buyer. You can assume that the buyer and seller both have accounts of some sort from which it is easy to withdraw and deposit money. 
 
