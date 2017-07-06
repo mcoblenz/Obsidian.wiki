@@ -2,16 +2,13 @@
 
 Suppose we want to design a system that allows users to create and participate in lotteries. The rules of the lottery are as follows: 
 - Someone creates a lottery with a secret "winning number" between 0 and 100. 
-- Anyone can purchase a lottery ticket for a set amount of money. A lottery ticket also has a random number between 0 and 100. If the lottery ticket's number is equal the lottery's number, that is a winning ticket. 
+- Anyone can purchase a lottery ticket for a set amount of money. A lottery ticket also has a number (picked by the buyer) between 0 and 100. If the lottery ticket's number is equal the lottery's number, that is a winning ticket. 
 - You can check whether a ticket is the winning ticket and redeem a winning lottery ticket for a set amount of money.
 - You can only redeem a lottery ticket from the lottery where you bought the ticket. For instance, if you buy a lottery ticket from lottery1, you cannot redeem your ticket from lottery2, even if that ticket's number matches the winning number of lottery2. 
 
 ## Part 1
 
-Design, using pseudocode, a program to handle this lottery system. It is critical to the system that a lottery ticket can be redeemed only from the lottery where it was purchased. You can assume make the following assumptions: 
-
-- The creator and players of the lottery have accounts of some sort from which money can be withdrawn and deposited. 
-- We have a simple way of generating a random winning number for the lottery and lottery tickets. 
+Design, using pseudocode, a program to handle this lottery system. It is critical to the system that a lottery ticket can be redeemed only from the lottery where it was purchased. You can assume that creator and players of the lottery have accounts of some sort from which money can be withdrawn and deposited. 
 
 Do not worry about writing code that resembles any particular language--we want to see the kind of code you would want to be able to write. The goal here is to see how people naturally go about solving a problem like this.
 
@@ -26,7 +23,7 @@ Modify your code from part 1 to account for these changes.
 
 ## Part 3
 
-We want to enforce some form of linearity in Obsidian. In essence, this means that we want to place restrictions upon the creation and destruction of objects where there is a notion of ownership (e.g. money, or lottery tickets) in order to avoid cheating/fraud/etc. There should only be certain places where such an object can be created, and such an object should not be destroyed/lost accidentally. With this in mind, answer the following questions:
+We want to place restrictions upon the creation and destruction of objects where there is a notion of ownership (e.g. money, or lottery tickets) in order to avoid cheating/fraud/etc. There should only be certain places where such an object can be created, and such an object should not be destroyed/lost accidentally. With this in mind, answer the following questions:
 
 - Where should lottery tickets be created?
 - What should happen to a lottery ticket after it is redeemed? Following from our intuitive notions of how lotteries work, you should only be able to redeem a ticket once. 
@@ -58,18 +55,18 @@ contract LotteryPlayer {
   }
 }
 ~~~~
-However, this code does not correctly enforce linearity, since the field `ticket` is lost forever when the `discardTicket` transaction is invoked. Modify this code so that the lottery player may discard their ticket and transition to the NoTicket state, while still enforcing linearity. You may add code anywhere you think is necessary to accomplish this. 
+However, this code is flawed, because the field `ticket` is lost forever when the `discardTicket` transaction is invoked. Modify this code so that the lottery player may discard their ticket and transition to the NoTicket state, without completely losing track of `ticket`. You may add code anywhere you think is necessary to accomplish this. 
 
 ## Part 4b
 
-Provided below are several options for enforcing linearity in this situation. Which option do you prefer, and why? Is there anything confusing about any of these options? Can you see any problems/confusing situations arising with any of them?
+Provided below are several options for avoiding the loss of `ticket` in this scenario. Which option do you prefer, and why? Is there anything confusing about any of these options? Can you see any problems/confusing situations arising with any of them?
 
 ### Option 1
 ~~~~
 contract LotteryPlayer {
   state HasTicket {
     LotteryTicket ticket;
-    transaction discardTicket() returns m {
+    transaction discardTicket() returns LotteryTicket {
       Ticket ticket = ->NoTicket;
       return ticket;
     }
@@ -88,7 +85,8 @@ contract LotteryPlayer {
 contract LotteryPlayer {
   state HasTicket {
     LotteryTicket ticket;
-    transaction discardTicket() returns m {
+
+    transaction discardTicket() returns LotteryTicket {
       ticket = this.ticket;
       ->NoTicket;
       return ticket;
@@ -109,7 +107,7 @@ In this system, reading from a field that's already missing is an error. To perf
 contract LotteryPlayer {
   state HasTicket {
     LotteryTicket ticket;
-    transaction discardTicket() returns Ticket {
+    transaction discardTicket() returns LotteryTicket {
       LotteryTicket ticket_ret;
       unpack {
         ticket_ret = ticket;
@@ -121,8 +119,7 @@ contract LotteryPlayer {
   state NoTicket {
     transaction buyTicket(Money m) {
       //get a lottery ticket called newTicket
-      unpack {
-      } pack as HasMoney(ticket = newTicket);
+      ->HasMoney(ticket = newTicket);
     }
   }
 }
