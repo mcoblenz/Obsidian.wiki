@@ -15,3 +15,6 @@ So far this is a place for discussion of various questions in the design of the 
 - [[Voter Registration Exercise|Voter-registration-exercise]]
 - [[Lottery Ticket Exercise|Lottery-ticket-exercise]]
 - [[State Transition Exercises|State-transition-exercises]]
+
+### Logistics ###
+- [[Schedule|Schedule]]
