@@ -166,17 +166,17 @@ Is there anything confusing about each of the styles of state transition? Which 
 You are provided with an unfinished Obsidian contract for handling escrow agreements between two parties — in this case, the buyer and seller of a house. An agreement should work as follows:
 
 - The buyer and seller work out the terms of the agreement - that is, how much the buyer will pay for the house and under what conditions the sale will go through. In this case, suppose that the only term of the agreement is that the house passes an inspection, and that we have a transaction called inspectHouse that returns true if the house passes the inspection, and false otherwise.
-- The buyer puts the money in an escrow account. Once it is there, neither the buyer nor the seller can access that money. The buyer can only put money in the escrow account once.
-- If the conditions of the agreement are met, the money in the escrow contract is released to the seller. If the conditions of the contract are not met, the money in the escrow contract is released back to the buyer. You can assume that the buyer and seller both have accounts of some sort from which it is easy to withdraw and deposit money. 
+- The money is put in an escrow account. Once it is there, neither the buyer nor the seller can access that money until the agreement either succeeds or fails.
+- If the conditions of the agreement are met, the money in the escrow contract is released to the seller. If the conditions of the contract are not met, the money in the escrow contract is released back to the buyer. We will assume that the buyer and seller both have accounts of some sort from which it is easy to withdraw and deposit money. 
 
 Your task is to implement the makeAgreement and checkAgreementConditions transactions with the correct behavior.  Here is what these transactions should do: 
 
 - makeAgreement transitions to EscrowAccount, with EscrowAccount's m1 field equal to m. 
 - makeAgreement calls the transaction checkAgreement.
-     - If the conditions of the agreement are met (that is, if inspectHouse returns true), checkAgreement transitions to DealSuccess. Otherwise, checkAgreement transitions to DealFailure. 
-- If you are in DealSuccess after calling checkAgreement, call paySeller. If you are in DealFailure after calling checkAgreement call payBuyer. 
+     - If the conditions of the agreement are met (that is, if inspectHouse returns true), checkAgreement transitions to AgreementSuccess, with AgreementSuccess' m2 field equal to m1. Otherwise, checkAgreement transitions to AgreementFailure, with AgreementFailure's m3 field equal to m1. 
+- If you are in AgreementSuccess after calling checkAgreement, call paySeller. If you are in AgreementFailure after calling checkAgreement call payBuyer. 
 
-Implement these transaction once using each style of state transition (so three times total). You can add additional code outside of the transactions if it is necessary. Places where you should add transitions are marked with //TODO.
+Implement these transaction once using each style of state transition (so three times total). You can add additional code outside of the transactions if it is necessary. Places where you should add code are marked with //TODO.
 ```
 main contract Escrow {
     Account buyer;
@@ -205,7 +205,7 @@ main contract Escrow {
         }
     }
 
-    state DealSuccess {
+    state AgreementSuccess {
         Money m2;
 
         transaction paySeller() {
@@ -213,7 +213,7 @@ main contract Escrow {
         }
     }
 
-    state DealFailure {
+    state AgreementFailure {
         Money m3;
 
         transaction payBuyer()  {
