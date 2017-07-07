@@ -78,8 +78,9 @@ contract Citizen {
 
         transaction processApplication() {
             bool canVote = false;
-            // In this transaction we access the ledger and check whether the name, age,
-            // and ID number listed on app are valid. If they are, canVote is set to true.
+            // In this transaction we access the ledger and check whether 
+            // the name, age, and ID number listed on app are valid.
+            // If they are, canVote is set to true.
 
             if (canVote) {
                 //TODO
@@ -94,7 +95,8 @@ contract Citizen {
         Application app;
 
         transaction checkParty() {
-        //assume that if they listed a number besides 1 or 2 it means they chose not to register with a party
+        //assume that if they listed a number besides 1 or 2 
+        //it means they chose not to register with a party
            if (app.getWhichParty() == 1) {
                //TODO
  
