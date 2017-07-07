@@ -25,7 +25,7 @@ One possible approach to solving this problem is using states. Here is an exampl
 
 ![](https://github.com/mcoblenz/Obsidian/blob/master/user_study_docs/VoterRegistrationDiagram.png)
 
-Redesign your system to include the specific states and state transitions shown in this diagram. State-specific actions should only be possible in the appropriate state. For instance, you should only be able to access/use the information in the ledger of citizens while you are in the processing state.
+Redesign your system to include the specific states and state transitions shown in this diagram. State-specific actions should only be possible in the appropriate state. For instance, the information in the ledger of citizens should only be accessed/used in the processing state.
 
 ## Part 3
 
