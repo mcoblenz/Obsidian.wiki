@@ -123,10 +123,13 @@ main contract C {
          state Start {
          transaction a(int x, bool whichState) returns int {
              /* Here is what this transaction should do:
-              * 1. transitions to S1, with S1's x1 field equal to x, and whichState1 field equal to whichState.
+              * 1. Transitions to S1, with S1's x1 field equal to x, 
+              *    and whichState1 field equal to whichState.
               * 2. Calls transaction 'b'.
-              * 3. - If you are in S2 after calling 'b', call transaction c and return the resulting int.
-              *    - If you are in S3 after calling 'b', call transaction d and return the resulting int.
+              * 3. - If you are in S2 after calling 'b', 
+              *      call transaction c and return the resulting int.
+              *    - If you are in S3 after calling 'b', 
+              *      call transaction d and return the resulting int.
               */
               //TODO
         }
@@ -138,9 +141,10 @@ main contract C {
         bool whichState1;
         
         transaction b() {
-            /* This transaction should transition to S2 if whichState1 is equal to true 
-             * (with S2's x2 field equal to x1), and transition to S3 if
-             *  whichState1 is equal to false (with S3's x3 field equal to x1). 
+            /* This transaction should transition to S2 if 
+             * whichState1 is equal to true (with S2's x2 field equal to x1),
+             * and transition to S3 if whichState1 is equal to false
+             * (with S3's x3 field equal to x1). 
              */ 
             //TODO
             }
