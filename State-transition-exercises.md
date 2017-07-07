@@ -96,14 +96,17 @@ contract C {
         transaction t(int x) {
             ->S1({x1 = x})
             in S1 {
-            // Asserts that the state is S1 and either proceeds or throws an exception.
+            // Asserts that the state is S1 and either 
+            // proceeds or throws an exception.
                 ->S2({x2 = x1})
             }
             in S2 {
-            // Actually, we don't need to do anything in this case, but this is here as an example.
+            // Actually, we don't need to do anything in this case, 
+            // but this is here as an example.
             }
             x = … // This code runs only if the current state is Start. 
-                  //This code happens to be unreachable (for which the compiler gives an error).
+                  // This code happens to be unreachable 
+                  // (for which the compiler gives an error).
         }
     }
 
