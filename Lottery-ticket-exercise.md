@@ -69,25 +69,6 @@ Provided below are several options for avoiding the loss of `ticket` in this sce
 contract LotteryPlayer {
   state HasTicket {
     LotteryTicket ticket;
-    transaction discardTicket() returns LotteryTicket {
-      Ticket ticket = ->NoTicket;
-      return ticket;
-    }
-  }
-
-  state NoTicket {
-    transaction buyTicket(Money m) {
-      //get a lottery ticket called newTicket
-      ->HasTicket(ticket = newTicket);
-    }
-  }
-}
-~~~~
-### Option 2
-~~~~
-contract LotteryPlayer {
-  state HasTicket {
-    LotteryTicket ticket;
 
     transaction discardTicket() returns LotteryTicket {
       ticket = this.ticket;
@@ -105,7 +86,8 @@ contract LotteryPlayer {
 }
 ~~~~
 In this system, reading from a field that's already missing is an error. To perform a state transition from `S1` to `S2`, all the owned fields of `S1` (that are not in `S2`) must be missing.
-### Option 3
+
+### Option 2
 ~~~~
 contract LotteryPlayer {
   state HasTicket {
