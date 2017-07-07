@@ -2,7 +2,7 @@
 
 Suppose we want to design a system that allows users to create and participate in lotteries. The rules of the lottery are as follows: 
 - Someone creates a lottery with a secret "winning number" between 0 and 100. 
-- Anyone can purchase a lottery ticket for a set amount of money. A lottery ticket also has a number (picked by the buyer) between 0 and 100. If the lottery ticket's number is equal the lottery's number, that is a winning ticket. 
+- Anyone can purchase a lottery ticket for a set amount of money. A lottery ticket also has a number (picked by the buyer) between 0 and 100. If the lottery ticket's number is equal to the lottery's number, that is a winning ticket. 
 - You can check whether a ticket is the winning ticket and redeem a winning lottery ticket for a set amount of money.
 - You can only redeem a lottery ticket from the lottery where you bought the ticket. For instance, if you buy a lottery ticket from lottery1, you cannot redeem your ticket from lottery2, even if that ticket's number matches the winning number of lottery2. 
 
