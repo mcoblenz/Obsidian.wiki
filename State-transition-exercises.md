@@ -52,7 +52,7 @@ contract C {
 
     state S1 {
         int x1;
-        S1(int x) { // State constructor that builds in the behavior we wanted to implement in Start.t().
+        S1(int x) { // State constructor
             x1 = x;
             ->S2(x1);
         }
@@ -60,7 +60,7 @@ contract C {
 
     state S2 {
         int x2;
-        S2(int x) { // State constructor that builds in the behavior we wanted to implement in S1.S1().
+        S2(int x) { // State constructor 
             x2 = x;
         }
     }
@@ -102,7 +102,8 @@ contract C {
             in S2 {
             // Actually, we don't need to do anything in this case, but this is here as an example.
             }
-            x = … // This code runs only if the current state is Start. This code happens to be unreachable (for which the compiler gives an error).
+            x = … // This code runs only if the current state is Start. 
+                  //This code happens to be unreachable (for which the compiler gives an error).
         }
     }
 
@@ -115,29 +116,34 @@ contract C {
     }
 }
 ~~~~
-You are provided with an unfinished Obsidian contract below. Your task is to implement transactions 'a' and 'b' with the correct behavior. Here is what these transaction should do:
-- 'a' transitions to S1, with S1's x1 field equal to x, and whichState1 field equal to whichState. 
-- 'a' calls transaction 'b'.
-  - 'b' transitions to S2 if whichState1 is equal to true (with S2's x2 field equal to x1), and transitions to S3 otherwise (with S3's x3 field equal to x1). 
-- If you are in S2 after calling 'b', 'a' calls transaction c and returns the resulting int. If you are in S3 after calling 'b', 'a' calls transaction d and returns the resulting int. 
-
-Implement these transaction once using each style of state transition (so three times total). You can add additional code outside of transactions 'a' and 'b' if it is necessary. Places where you should add transitions are marked with //TODO.
+You are provided with an unfinished Obsidian contract below. Your task is to implement transactions 'a' and 'b' with the correct behavior, described in the comments of the transactions. Implement these transaction once using each style of state transition (so three times total). You can add additional code outside of transactions 'a' and 'b' if it is necessary. Places where you should add transitions are marked with //TODO.
 ~~~
 main contract C {
     state Start {
-        transaction a(int x, bool whichState) returns int {
-            //a returns c() if you are in S2, and d() if you are in S3.
-            //TODO
+         state Start {
+         transaction a(int x, bool whichState) returns int {
+             /* Here is what this transaction should do:
+              * 1. transitions to S1, with S1's x1 field equal to x, and whichState1 field equal to whichState.
+              * 2. Calls transaction 'b'.
+              * 3. - If you are in S2 after calling 'b', call transaction c and return the resulting int.
+              *    - If you are in S3 after calling 'b', call transaction d and return the resulting int.
+              */
+              //TODO
         }
+    }
     }
 
     state S1 {
         int x1;
         bool whichState1;
-
+        
         transaction b() {
+            /* This transaction should transition to S2 if whichState1 is equal to true 
+             * (with S2's x2 field equal to x1), and transition to S3 if
+             *  whichState1 is equal to false (with S3's x3 field equal to x1). 
+             */ 
             //TODO
-        }
+            }
     }
 
     state S2 {
