@@ -168,7 +168,7 @@ contract C {
 
     state S1 {
         money m1;
-        S1(money m) { 
+        S1(money m) { //state constructor
             m1 = m;
             ->S2(m1);
         }
@@ -176,7 +176,7 @@ contract C {
 
     state S2 {
         money m2;
-        S2(money m) { 
+        S2(money m) { //state constructor
             m2 = m;
         }
     }
