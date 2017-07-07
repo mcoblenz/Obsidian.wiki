@@ -181,7 +181,9 @@ contract C {
         }
     }
 }
-~~~~
+```
+### Option 3
+```
 contract C {
     state Start {
         transaction t(int x) {
