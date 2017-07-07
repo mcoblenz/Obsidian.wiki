@@ -35,9 +35,10 @@ We have added the condition that participants in the lottery may only have one l
 ~~~~
 contract LotteryPlayer {
   state HasTicket {
-    //In this state, the lottery player is not able to purchase a ticket.
-    //They can get rid of their ticket either by redeeming it (if it is a winning ticket)
-    //or discarding it (in the transaction below.) 
+    // In this state, the lottery player is not able to purchase a ticket.
+    // They can get rid of their ticket either 
+    // by redeeming it (if it is a winning ticket)
+    // or discarding it (in the transaction below.) 
     
     LotteryTicket ticket;
     transaction discardTicket() {
@@ -46,10 +47,12 @@ contract LotteryPlayer {
   }
 
   state NoTicket {
-    //In this state, the lottery player is able to purchase a ticket in exchange for money
+    // In this state, the lottery player is able 
+    // to purchase a ticket in exchange for money
     transaction buyTicket(Money m) {
-      // The player obtains a lottery ticket called newTicket here. Suppose that 
-      // their obtaining this ticket respects our restrictions on resource creation.
+      // The player obtains a lottery ticket called newTicket here. 
+      // Suppose that their obtaining this ticket respects our 
+      // restrictions on resource creation.
       ->HasTicket(ticket = newTicket);
     }
   }
