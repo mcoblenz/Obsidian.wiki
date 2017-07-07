@@ -61,8 +61,7 @@ contract LotteryPlayer {
 However, this code is flawed, because the field `ticket` is lost forever when the `discardTicket` transaction is invoked. Modify this code so that the lottery player may discard their ticket and transition to the NoTicket state, without completely losing track of `ticket`. You may add code anywhere you think is necessary to accomplish this. 
 
 ## Part 4b
-
-Provided below are several options for avoiding the loss of `ticket` in this scenario. Which option do you prefer, and why? Is there anything confusing about any of these options? Can you see any problems/confusing situations arising with any of them?
+Below are two options for avoiding the loss of `ticket` in this scenario. Which option do you prefer, and why? Is there anything confusing about any of these options? Can you see any problems/confusing situations arising with any of them?
 
 ### Option 1
 ~~~~
