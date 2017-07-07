@@ -170,7 +170,7 @@ contract C {
         money m1;
         S1(money m) { 
             m1 = m;
-            ->S2();
+            ->S2(m1);
         }
     }
 
