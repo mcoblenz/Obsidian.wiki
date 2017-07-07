@@ -25,8 +25,9 @@ Redesign your system to include the specific states and state transitions shown 
 
 ## Part 3
 
-Here is, broadly, what an implementation of this system may look like in Obsidian. This implementation defines states and transactions, but transitions between states in the Citizen contract are still missing. Your task here is to add state transitions to this code. You may write them in whatever way makes the most sense for the design of the program. The result of calling submitApplication should be that the citizen is in either the CanVote or CannotVote state. Places where you may want to add state transitions are marked with //TODO.
+Here is, broadly, what an implementation of this system may look like in Obsidian. This implementation defines states and transactions, but transitions between states in the Citizen contract are still missing. 
 
+Your task here is to add state transitions to this code. You may write them in whatever way makes the most sense for the design of the program. The result of calling submitApplication should be that the citizen is in either the CanVote or CannotVote state. Places where you may want to add state transitions are marked with //TODO.
 ```
 contract Application {
     string name;
@@ -128,8 +129,10 @@ contract Citizen {
 ```
 ## Part 4
 
-Provided below are several different options for writing state transitions in Obsidian. Examine them and modify your code to use one of these options for state transitions. Which option did you pick, and why? Is there anything confusing about any of these options? Can you see any problems/confusing situations arising with any of them?
-
+Provided below are several different options for writing state transitions in Obsidian. Examine them and modify your code to use one of these options for state transitions, then answer the following questions:
+- Which option did you pick, and why? 
+- Is there anything confusing about any of these options? 
+- Can you see any problems/confusing situations arising with any of them?
 ### Option 1
 ```
 contract C {
