@@ -211,3 +211,63 @@ contract C {
     }
 }
 ```
+## Part 5
+You are provided with an unfinished Obsidian contract below. Your task is to implement transactions 'a' and 'b' with the correct behavior, described in the comments of the transactions. Implement these transaction once using each style of state transition (so three times total). You can add additional code outside of transactions 'a' and 'b' if it is necessary. Places where you should add transitions are marked with //TODO.
+~~~
+main contract C {
+    state Start {
+
+        C() {
+            ->Start;
+        }
+
+         state Start {
+         transaction a(int x, bool whichState) returns int {
+             /* Here is what this transaction should do:
+              * 1. Transitions to S1, with S1's x1 field equal to x, 
+              *    and whichState1 field equal to whichState.
+              * 2. Calls transaction 'b'.
+              * 3. - If you are in S2 after calling 'b', 
+              *      call transaction c and return the resulting int.
+              *    - If you are in S3 after calling 'b', 
+              *      call transaction d and return the resulting int.
+              */
+              //TODO
+        }
+    }
+    }
+
+    state S1 {
+        int x1;
+        bool whichState1;
+        
+        transaction b() {
+            /* This transaction should transition to S2 if 
+             * whichState1 is equal to true (with S2's x2 field equal to x1),
+             * and transition to S3 if whichState1 is equal to false
+             * (with S3's x3 field equal to x1). 
+             */ 
+            //TODO
+            }
+    }
+
+    state S2 {
+        int x2;
+
+        transaction c() returns int {
+            x2 = x2 * 2;
+            return x2;
+        }
+    }
+
+    state S3 {
+        int x3;
+
+        transaction d() returns int {
+            x3 = x3 * 3;
+            return x3;
+        }
+    }
+}
+~~~
+Is there anything confusing about each of the styles of state transition? Which do you prefer, and why?
