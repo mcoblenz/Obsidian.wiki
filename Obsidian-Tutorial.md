@@ -7,12 +7,14 @@ main contract Example {
    string s;
    bool b;
 
+   //Constructor with default values for the contract's fields
    Example() {
        x = 1;
        s = "hi";
        b = true;
    }
    
+   //Sets the field x to newX and returns the old value of x
    transaction setX(int newX) returns int {
       int oldX = x;
       x = newX;
