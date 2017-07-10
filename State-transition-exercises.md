@@ -123,6 +123,11 @@ You are provided with an unfinished Obsidian contract below. Your task is to imp
 ~~~
 main contract C {
     state Start {
+
+        C() {
+            ->Start;
+        }
+
          state Start {
          transaction a(int x, bool whichState) returns int {
              /* Here is what this transaction should do:
@@ -197,7 +202,6 @@ main contract Escrow {
     House house;
 
     state Start {
-
         transaction makeAgreement(Money m){
             //TODO
         }
