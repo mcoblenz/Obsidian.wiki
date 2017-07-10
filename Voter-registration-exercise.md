@@ -132,7 +132,6 @@ contract Citizen {
 Provided below are several different options for writing state transitions in Obsidian. Examine them and modify your code to use one of these options for state transitions, then answer the following questions:
 - Which option did you pick, and why? 
 - Is there anything confusing about any of these options? 
-- Can you see any problems/confusing situations arising with any of them?
 ### Option 1
 ```
 contract C {
@@ -270,4 +269,5 @@ main contract C {
     }
 }
 ~~~
-Is there anything confusing about each of the styles of state transition? Which do you prefer, and why?
+- Which option did you prefer, and why?
+- What, if anything, did you learn/realize about each option that was not obvious in part 4?
