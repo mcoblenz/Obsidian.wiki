@@ -6,11 +6,20 @@ Suppose we want to design a system that allows users to create and participate i
 - You can check whether a ticket is the winning ticket and redeem a winning lottery ticket for a set amount of money.
 - You can only redeem a lottery ticket from the lottery where you bought the ticket. For instance, if you buy a lottery ticket from lottery1, you cannot redeem your ticket from lottery2, even if that ticket's number matches the winning number of lottery2. 
 
-## Part 1
+## Part 1a
 
-Design, using pseudocode, a program to handle this lottery system. It is critical to the system that a lottery ticket can be redeemed only from the lottery where it was purchased. You can assume that creator and players of the lottery have accounts of some sort from which money can be withdrawn and deposited. 
+Design, using pseudocode, a program to handle this lottery system. It is critical to the system that a lottery ticket can be redeemed only from the lottery where it was purchased. You can assume that creator and players of the lottery have accounts of some sort from which money can be withdrawn and deposited. What would you call the relationship between a lottery and a lottery ticket? 
 
 Do not worry about writing code that resembles any particular language--we want to see the kind of code you would want to be able to write. The goal here is to see how people naturally go about solving a problem like this.
+
+## Part 1b
+
+Here is an outline of the desired program in Obsidian: 
+
+
+A logical way of handling this situation is by designing a type system wherein the type of one object can be dependent upon another object. In this case, the type of any given lottery ticket is dependent upon which lottery it came from - or, put another way, each instance of 'l: Lottery' has its own type 'l.LotteryTicket'.
+
+With this in mind, implement the transactions checkTicket and redeemTicket, still ensuring that you can only redeem a ticket from the lottery where it was purchased. 
 
 ## Part 2
 
