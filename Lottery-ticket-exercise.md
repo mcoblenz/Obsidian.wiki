@@ -55,7 +55,8 @@ contract Lottery {
         if (checkTicket(ticket)) {
             Money m = ownerAccount.withdraw(this.prizeMoneyAmount);
             ticketAccount.deposit(m);
-            //Sets the prize money amount equal to 0 so that a lottery can only be won once
+            // Sets the prize money amount equal to 0 
+            // so that a lottery can only be won once
             this.prizeMoneyAmount = 0;
         } else throw;
     }
