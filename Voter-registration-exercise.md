@@ -66,7 +66,8 @@ contract Citizen {
 
     state Unregistered {
 
-        transaction submitApplication(string name, int age, int idNum, int whichParty) {
+        transaction submitApplication(string name, int age, 
+                                      int idNum, int whichParty) {
             Application app = new Application(name, age, idNum, whichParty);
             //TODO
         }
@@ -106,7 +107,8 @@ contract Citizen {
            }
         }
 
-        transaction submitApplication(string name, int age, int idNum, int whichParty) {
+        transaction submitApplication(string name, int age, 
+                                      int idNum, int whichParty) {
             //TODO: this transaction handles what happens if a citizen who is
             //registered to vote attempts to submit a new application.
             }
@@ -122,7 +124,8 @@ contract Citizen {
 
     state CannotVote {
 
-        transaction submitApplication(string name, int age, int idNum, int whichParty) {
+        transaction submitApplication(string name, int age, 
+                                      int idNum, int whichParty) {
             //TODO: this transaction handles what happens if a citizen who is
             //ineligible to vote attempts to submit a new application.
         }
