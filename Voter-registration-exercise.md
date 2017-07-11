@@ -10,7 +10,7 @@ You are tasked with designing a voter registration system for a small democratic
 
 ## Part 1
 
-Design, using pseudocode, a system to handle voter registration. Do not attempt to write code that resembles any particular language. We want to see the kind of code you would want to be able to write. The goal here is to see how people naturally go about solving problems like this. You can make the following assumptions:
+Design, using pseudocode, a program that takes a citizen's registration application and takes appropriate action based on the status of that citizen. Do not attempt to write code that resembles any particular language. We want to see the kind of code you would want to be able to write. The goal here is to see how people naturally go about solving problems like this. You can make the following assumptions:
 - There is a ledger of the names and ID numbers of all citizens, which you (the developer of the program) have access to. 
 - On the registration form, a citizen fills in their name, age, ID number, and which party they want to register with: party #1 or party #2.
 - The only criteria for being eligible to vote are that the citizen is over 18 and has a valid name and ID number. 
@@ -20,7 +20,7 @@ Design, using pseudocode, a system to handle voter registration. Do not attempt 
 One possible approach to solving this problem is using states. Here is an example of what a state diagram for this program may look: 
 
 ![](https://github.com/mcoblenz/Obsidian/blob/master/user_study_docs/VoterRegistrationDiagram.png)
-
+(Note that Party1 and Party2 are substates of CanVote.)
 Redesign your system to include the specific states and state transitions shown in this diagram. State-specific actions should only be possible in the appropriate state. For instance, the information in the ledger of citizens should only be accessed/used in the processing state.
 
 ## Part 3
