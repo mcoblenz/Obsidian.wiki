@@ -14,21 +14,59 @@ Do not worry about writing code that resembles any particular language--we want 
 
 ## Part 1b
 
-Here is an outline of the desired program in Obsidian: 
+A logical way of handling this situation is by designing a type system wherein the type of one object can be dependent upon another object. In this case, the type of any given lottery ticket is dependent upon which lottery it came from - or, put another way, each instance of 'l: Lottery' has its own type 'l.LotteryTicket'. Supposing that we have such a type system implemented in Obsidian, and have implemented our lottery ticket program like this: 
+~~~
+contract Lottery {
+    int winningNum;
+    Account ownerAccount;
+    int prizeMoneyAmount;
+    int ticketCost;
 
+    contract LotteryTicket {
+        int ticketNum;
+        Account ticketAccount;
+        Account ticketAccount;
 
-A logical way of handling this situation is by designing a type system wherein the type of one object can be dependent upon another object. In this case, the type of any given lottery ticket is dependent upon which lottery it came from - or, put another way, each instance of 'l: Lottery' has its own type 'l.LotteryTicket'.
+        LotteryTicket(int num, Account account) {
+            ticketNum = num;
+            ticketAccount = account;
+        }
+    }
 
-With this in mind, implement the transactions checkTicket and redeemTicket, still ensuring that you can only redeem a ticket from the lottery where it was purchased. 
+    Lottery(int num, Account account, int amount, int cost) {
+        winningNum = num;
+        ownerAccount = account;
+        prizeMoneyAmount = amount;
+        ticketCost = cost;
+    }
+    
+    transaction buyTicket(int num, Account account) returns LotteryTicket {
+        LotteryTicket ticket = LotteryTicket(num, account);
+        Money m = account.withdraw(this.ticketCost);
+        ownerAccount.deposit(m);
+        return ticket;
+    }
+
+    transaction checkTicket(LotteryTicket ticket) returns bool {
+        if (ticket.ticketNum == this.winningNum) return true else return false;
+    }
+
+    transaction redeemTicket(LotteryTicket ticket) {
+        if (checkTicket(ticket)) {
+            Money m = ownerAccount.withdraw(this.prizeMoneyAmount);
+            ticketAccount.deposit(m);
+            //Sets the prize money amount equal to 0 so that a lottery can only be won once
+            this.prizeMoneyAmount = 0;
+        } else throw;
+    }
+}
+~~~
+- Suppose you have two instances of the `Lottery` contract, `l1` and `l2`. What will happen if you buy a ticket from `l1` and try to redeem it from `l2`?
+- Can you foresee any problems/weaknesses with this type system?
 
 ## Part 2
 
-Suppose we also have a concept of ownership in our lottery system. If you buy a lottery ticket, the ticket belongs to you. You should only be able to redeem a winning lottery ticket if it belongs to you, but anyone can check whether a lottery ticket won. Answer the following questions:
-
-- How can we handle this notion of ownership in this program? 
-- What would you call the relationship between a lottery and a lottery ticket?
-
-Modify your code from part 1 to account for these changes. 
+Suppose we also have a concept of ownership in our lottery system. If you buy a lottery ticket, the ticket belongs to you. You should only be able to redeem a winning lottery ticket if it belongs to you, but anyone can check whether a lottery ticket won. Describe how can we handle this notion of ownership in this program, and modify the code from part 1b to account for these changes. 
 
 ## Part 3
 
@@ -70,7 +108,9 @@ contract LotteryPlayer {
 However, this code is flawed, because the field `ticket` is lost forever when the `discardTicket` transaction is invoked. Modify this code so that the lottery player may discard their ticket and transition to the NoTicket state, without completely losing track of `ticket`. You may add code anywhere you think is necessary to accomplish this. 
 
 ## Part 4b
-Below are two options for avoiding the loss of `ticket` in this scenario. Which option do you prefer, and why? Is there anything confusing about any of these options? Can you see any problems/confusing situations arising with any of them?
+Below are two options for avoiding the loss of `ticket` in this scenario. 
+- Which option do you prefer, and why? 
+- Is there anything confusing about any of these options? Can you foresee any problems arising with either of them?
 
 ### Option 1
 ~~~~
@@ -93,7 +133,7 @@ contract LotteryPlayer {
   }
 }
 ~~~~
-In this system, reading from a field that's already missing is an error. To perform a state transition from `S1` to `S2`, all the owned fields of `S1` (that are not in `S2`) must be missing.
+In this system, reading from an owned field (like a lottery ticket), as we do in the line 'ticket = this.ticket', causes the field to become "missing" - that is, we cannot use the field again. Reading from a missing field causes an error. To perform a state transition from `S1` to `S2`, all the owned fields of `S1` (that are not in `S2`) must be missing.
 
 ### Option 2
 ~~~~
@@ -102,9 +142,9 @@ contract LotteryPlayer {
     LotteryTicket ticket;
     transaction discardTicket() returns LotteryTicket {
       LotteryTicket ticket_ret;
-      unpack {
+      SPECIAL_BLOCK {
         ticket_ret = ticket;
-      } pack as NoTicket;
+      } ->NoTicket;
       return ticket_ret;
     }
   }
@@ -117,12 +157,16 @@ contract LotteryPlayer {
   }
 }
 ~~~~
-In general, a 'pack'/'unpack' statement works as follows:
+This option also necessitates that all owned fields of a state are missing before transitioning to another state; however, here, we explicitly have a block wherein owned fields become missing.  
+
+In general, this block works as follows:
 ~~~~
-unpack {
+SPECIAL_BLOCK {
   /* If [this] was in state [S1], and [S1] has fields [f_1, ..., f_n], then
    * these fields will be locally in scope for the duration of the block */
   /* statements go here */
-} pack as S2(g_1 = x_1, ..., g_n = x_n)
+} ->S2(g_1 = x_1, ..., g_n = x_n)
 ~~~~
+- How would you describe what is happening in this block? 
+- What would you call it?
 
