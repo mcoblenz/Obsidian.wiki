@@ -14,7 +14,7 @@ Do not worry about writing code that resembles any particular language--we want 
 
 ## Part 1b
 
-A logical way of handling this situation is by designing a type system wherein the type of one object can be dependent upon another object. In this case, the type of any given lottery ticket is dependent upon which lottery it came from - or, put another way, each instance of 'l: Lottery' has its own type 'l.LotteryTicket'. Supposing that we have such a type system implemented in Obsidian, and have implemented our lottery ticket program like this: 
+A logical way of handling this situation is by designing a type system wherein the type of one object can be dependent upon another object. In this case, the type of any given lottery ticket is dependent upon which lottery it came from - or, put another way, each instance of `l: Lottery` has its own type `l.LotteryTicket`. Supposing that we have such a type system implemented in Obsidian, and have implemented our lottery ticket program like this: 
 ~~~
 contract Lottery {
     int winningNum;
@@ -134,7 +134,7 @@ contract LotteryPlayer {
   }
 }
 ~~~~
-In this system, reading from an owned field (like a lottery ticket), as we do in the line 'ticket = this.ticket', causes the field to become "missing" - that is, we cannot use the field again. Reading from a missing field causes an error. To perform a state transition from `S1` to `S2`, all the owned fields of `S1` (that are not in `S2`) must be missing.
+In this system, reading from an owned field (like a lottery ticket), as we do in the line `ticket = this.ticket`, causes the field to become "missing" - that is, we cannot use the field again. Reading from a missing field causes an error. To perform a state transition from `S1` to `S2`, all the owned fields of `S1` (that are not in `S2`) must be missing.
 
 ### Option 2
 ~~~~
