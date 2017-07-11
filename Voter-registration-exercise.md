@@ -194,7 +194,7 @@ contract C {
                 ->S2({x2 = x1})
             }
             in S2 {
-            // Actually, we don't need to do anything in this case, 
+            // Actually, we do not need to do anything in this case, 
             // but this is here as an example.
             }
             x = … // This code runs only if the current state is Start. 
@@ -213,7 +213,7 @@ contract C {
 }
 ```
 ## Part 5
-You are provided with an unfinished Obsidian contract below. Your task is to implement transactions 'a' and 'b' with the correct behavior, described in the comments of the transactions. Implement these transaction once using each style of state transition (so three times total). You can add additional code outside of transactions 'a' and 'b' if it is necessary. Places where you should add transitions are marked with //TODO.
+You are provided with an unfinished Obsidian contract below. Your task is to implement transactions `a` and `b` with the correct behavior, described in the comments of the transactions. Implement these transaction once using each style of state transition (so three times total). You can add additional code outside of transactions `a` and `b` if it is necessary. Places where you should add transitions are marked with //TODO.
 ~~~
 main contract C {
     state Start {
@@ -227,10 +227,10 @@ main contract C {
              /* Here is what this transaction should do:
               * 1. Transitions to S1, with S1's x1 field equal to x, 
               *    and whichState1 field equal to whichState.
-              * 2. Calls transaction 'b'.
-              * 3. - If you are in S2 after calling 'b', 
+              * 2. Calls transaction b.
+              * 3. - If you are in S2 after calling b, 
               *      call transaction c and return the resulting int.
-              *    - If you are in S3 after calling 'b', 
+              *    - If you are in S3 after calling b, 
               *      call transaction d and return the resulting int.
               */
               //TODO
