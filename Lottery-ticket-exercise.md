@@ -158,7 +158,7 @@ contract LotteryPlayer {
   }
 }
 ~~~~
-This option also necessitates that all owned fields of a state are missing before transitioning to another state; however, here, we explicitly have a block wherein owned fields become missing.  
+This option also necessitates that all owned fields of a state are missing before transitioning to another state; however, here, we explicitly have a block wherein owned fields are allowed to be missing.  
 
 In general, this block works as follows:
 ~~~~
