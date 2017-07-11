@@ -20,7 +20,9 @@ Design, using pseudocode, a program that takes a citizen's registration applicat
 One possible approach to solving this problem is using states. Here is an example of what a state diagram for this program may look: 
 
 ![](https://github.com/mcoblenz/Obsidian/blob/master/user_study_docs/VoterRegistrationDiagram.png)
+
 (Note that Party1 and Party2 are substates of CanVote.)
+
 Redesign your system to include the specific states and state transitions shown in this diagram. State-specific actions should only be possible in the appropriate state. For instance, the information in the ledger of citizens should only be accessed/used in the processing state.
 
 ## Part 3
