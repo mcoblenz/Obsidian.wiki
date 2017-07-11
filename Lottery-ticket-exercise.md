@@ -89,6 +89,7 @@ contract LotteryPlayer {
     // or discarding it (in the transaction below.) 
     
     LotteryTicket ticket;
+
     transaction discardTicket() {
       ->NoTicket;
     }
@@ -141,6 +142,7 @@ In this system, reading from an owned field (like a lottery ticket), as we do in
 contract LotteryPlayer {
   state HasTicket {
     LotteryTicket ticket;
+
     transaction discardTicket() returns LotteryTicket {
       LotteryTicket ticket_ret;
       SPECIAL_BLOCK {
