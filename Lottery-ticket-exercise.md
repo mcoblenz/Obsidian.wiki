@@ -67,7 +67,7 @@ contract Lottery {
 
 ## Part 2
 
-Suppose we also have a concept of ownership in our lottery system. If you buy a lottery ticket, the ticket belongs to you. You should only be able to redeem a winning lottery ticket if it belongs to you, but anyone can check whether a lottery ticket won. Describe how can we handle this notion of ownership in this program, and modify the code from part 1b to account for these changes. 
+Suppose we also have a concept of ownership in our lottery system. If you buy a lottery ticket, the ticket belongs to you. You should only be able to redeem a winning lottery ticket if it belongs to you, but anyone can check whether a lottery ticket won. Describe how we can handle this notion of ownership in this program, and modify the code from part 1b to account for these changes. 
 
 ## Part 3
 
