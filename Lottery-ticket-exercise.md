@@ -10,7 +10,7 @@ Suppose we want to design a system that allows users to create and participate i
 
 Design, using pseudocode, a program to handle this lottery system. It is critical to the system that a lottery ticket can be redeemed only from the lottery where it was purchased. You can assume that creator and players of the lottery have accounts of some sort from which money can be withdrawn and deposited. What would you call the relationship between a lottery and a lottery ticket? 
 
-Do not worry about writing code that resembles any particular language--we want to see the kind of code you would want to be able to write. The goal here is to see how people naturally go about solving a problem like this.
+Do not worry about writing code that resembles any particular language - we want to see the kind of code you would want to be able to write. The goal here is to see how people naturally go about solving a problem like this.
 
 ## Part 1b
 
