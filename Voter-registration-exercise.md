@@ -141,22 +141,22 @@ Provided below are several different options for writing state transitions in Ob
 ```
 contract C {
   state Start {
-    transaction t(Money m) {
-      ->S1{m1 = m};
-      toS2(m1);
+    transaction t(int x) {
+      ->S1{x1 = x};
+      toS2();
     }
   }
 
   state S1 {
-    Money m1;
+    int x1;
 
-    transaction toS2(Money m) {
-        ->S2({m2 = m});
+    transaction toS2() {
+        ->S2({x2 = x1});
     }
   }
 
   state S2 {
-    Money m2;
+    int x2;
   }
 }
 ```
@@ -168,22 +168,22 @@ For instance, you are allowed to use the `toS2` transaction inside the Start sta
 ```
 contract C {
     state Start {
-        transaction t(money m) {
-            ->S1{m1 = m}
+        transaction t(int x) {
+            ->S1{x1 = x}
               then toS2();
         }
     }
 
     state S1 {
-        money m1;
+        int x1;
 
         transaction toS2() {
-            ->S2{m2 = m1};
+            ->S2{x2 = x1};
         }
     }
 
     state S2 {
-        money m2;
+        int x2;
     }
 }
 ```
@@ -220,7 +220,7 @@ contract C {
     }
 }
 ```
-With this option, we have an `in {state}` block within which we can use transactions and fields defined in the corresponding state. In this example, you are obviously in state `S1` after the line `->S1{x1 = x}`, so the `in S2` block is not necessary. However, it may not always be the case that you are certain which state you are in.
+With this option, we have an `in {state}` block within which we can use transactions and fields defined in the corresponding state. In this example, you are obviously in state `S1` after the line `->S1{x1 = x}`, so the `in S1` block is executed, and the `in S2` block is not necessary. 
 
 ## Part 5
 You are provided with an unfinished Obsidian contract below. Your task is to implement transactions `a` and `b` with the correct behavior, described in the comments of the transactions. Implement these transaction once using each style of state transition (so three times total). You can add additional code outside of transactions `a` and `b` if it is necessary. Places where you should add transitions are marked with //TODO.
