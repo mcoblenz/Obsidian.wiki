@@ -148,7 +148,7 @@ contract C {
   }
 
   state S1 {
-    int x1;
+      int x1;
 
     transaction toS2() {
         ->S2({x2 = x1});
@@ -156,7 +156,7 @@ contract C {
   }
 
   state S2 {
-    int x2;
+      int x2;
   }
 }
 ```
