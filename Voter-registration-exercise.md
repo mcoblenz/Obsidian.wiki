@@ -17,7 +17,7 @@ Design, using pseudocode, a program that takes a citizen's registration applicat
 
 ## Part 2 
 
-One possible approach to solving this problem is using states. Here is an example of what a state diagram for this program may look: 
+One possible approach to solving this problem is using states. Here is an example of what a state diagram for this program may look like: 
 
 ![](https://github.com/mcoblenz/Obsidian/blob/master/user_study_docs/VoterRegistrationDiagram.png)
 
