@@ -140,24 +140,24 @@ Provided below are several different options for writing state transitions in Ob
 ### Option 1
 ```
 contract C {
-  state Start {
-    transaction t(int x) {
-      ->S1{x1 = x};
-      toS2();
+    state Start {
+        transaction t(int x) {
+            ->S1{x1 = x};
+            toS2();
+        }
     }
-  }
 
-  state S1 {
-      int x1;
+    state S1 {
+        int x1;
 
-    transaction toS2() {
-        ->S2({x2 = x1});
+        transaction toS2() {
+            ->S2({x2 = x1});
+        }
     }
-  }
 
-  state S2 {
-      int x2;
-  }
+    state S2 {
+        int x2;
+    }
 }
 ```
 With this option, you are allowed to use a transaction or field that is defined in a state you are not currently in, if you have transitioned to that state. 
