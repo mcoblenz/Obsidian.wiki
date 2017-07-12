@@ -140,9 +140,36 @@ Provided below are several different options for writing state transitions in Ob
 ### Option 1
 ```
 contract C {
+  state Start {
+    transaction t(Money m) {
+      ->S1{m1 = m};
+      toS2(m1);
+    }
+  }
+
+  state S1 {
+    Money m1;
+
+    transaction toS2(Money m) {
+        ->S2({m2 = m});
+    }
+  }
+
+  state S2 {
+    Money m2;
+  }
+}
+```
+With this option, you are allowed to use a transaction or field that is defined in a state you are not currently in, if you have transitioned to that state. 
+
+For instance, you are allowed to use the `toS2` transaction inside the Start state, even though that transaction is defined with `S1`. This is because you have transitioned to `S1` in the previous line. 
+
+### Option 2 
+```
+contract C {
     state Start {
         transaction t(money m) {
-            this <- S1{m1 = m}
+            ->S1{m1 = m}
               then toS2();
         }
     }
@@ -151,58 +178,36 @@ contract C {
         money m1;
 
         transaction toS2() {
-            this <- S2{m2 = m1};
+            ->S2{m2 = m1};
         }
     }
 
     state S2 {
         money m2;
-    }
-} 
-```
-### Option 2 
-```
-contract C {
-    state Start {
-        transaction t(money m) {
-            ->S1(m)
-        }
-    }
-
-    state S1 {
-        money m1;
-        S1(money m) { //state constructor
-            m1 = m;
-            ->S2(m1);
-        }
-    }
-
-    state S2 {
-        money m2;
-        S2(money m) { //state constructor
-            m2 = m;
-        }
     }
 }
 ```
+With this option, you can only use transactions or fields that are defined within the state you are currently in - thus, a state transition must be the final line of a transaction.
+
+The only exception to this is the optional indented `then` statement that follows a state transition, wherein you can call one transaction in the state you have just transitioned to. 
+
 ### Option 3
 ```
 contract C {
+
     state Start {
         transaction t(int x) {
-            ->S1({x1 = x})
+            ->S1{x1 = x}
             in S1 {
-            // Asserts that the state is S1 and either 
-            // proceeds or throws an exception.
-                ->S2({x2 = x1})
+                ->S2{x2 = x1}
             }
             in S2 {
-            // Actually, we do not need to do anything in this case, 
+            // We do not need to do anything in this case, 
             // but this is here as an example.
             }
             x = … // This code runs only if the current state is Start. 
-                  // This code happens to be unreachable 
-                  // (for which the compiler gives an error).
+                  // Again, we do not do anything in this case,
+                  // but this is here as an example.
         }
     }
 
@@ -215,30 +220,29 @@ contract C {
     }
 }
 ```
+With this option, we have an `in {state}` block within which we can use transactions and fields defined in the corresponding state. In this example, you are obviously in state `S1` after the line `->S1{x1 = x}`, so the `in S2` block is not necessary. However, it may not always be the case that you are certain which state you are in.
+
 ## Part 5
 You are provided with an unfinished Obsidian contract below. Your task is to implement transactions `a` and `b` with the correct behavior, described in the comments of the transactions. Implement these transaction once using each style of state transition (so three times total). You can add additional code outside of transactions `a` and `b` if it is necessary. Places where you should add transitions are marked with //TODO.
 ~~~
 main contract C {
-    state Start {
 
-        C() {
-            ->Start;
-        }
-
-         state Start {
-         transaction a(int x, bool whichState) returns int {
-             /* Here is what this transaction should do:
-              * 1. Transitions to S1, with S1's x1 field equal to x, 
-              *    and whichState1 field equal to whichState.
-              * 2. Calls transaction b.
-              * 3. - If you are in S2 after calling b, 
-              *      call transaction c and return the resulting int.
-              *    - If you are in S3 after calling b, 
-              *      call transaction d and return the resulting int.
-              */
-              //TODO
-        }
+    C() {
+        ->Start;
     }
+
+    state Start {
+        transaction a(int x, bool whichState) returns int {
+            /* Here is what this transaction should do:
+             * 1. Transitions to S1, with S1's x1 field equal to x, 
+             *    and whichState1 field equal to whichState.
+             * 2. Calls transaction b.
+             * 3. - If you are in S2 after calling b, 
+             *      call transaction c and return the resulting int.
+             *    - If you are in S3 after calling b, 
+             *      call transaction d and return the resulting int.
+             */
+        }
     }
 
     state S1 {
@@ -251,7 +255,6 @@ main contract C {
              * and transition to S3 if whichState1 is equal to false
              * (with S3's x3 field equal to x1). 
              */ 
-            //TODO
             }
     }
 
