@@ -14,7 +14,9 @@ Do not worry about writing code that resembles any particular language - we want
 
 ## Part 1b
 
-A logical way of handling this situation is by designing a type system wherein the type of one object can be dependent upon another object. In this case, the type of any given lottery ticket is dependent upon which lottery it came from - or, put another way, each instance of `l: Lottery` has its own type `l.LotteryTicket`. Supposing that we have such a type system implemented in Obsidian, and have implemented our lottery ticket program like this: 
+A logical way of handling this situation is by designing a type system wherein the type of one object can be dependent upon another object. In this case, the type of any given lottery ticket is dependent upon which lottery it came from - or, put another way, each instance of `l: Lottery` has its own type `l.LotteryTicket`. Supposing that we have such a type system implemented in Obsidian, and have implemented our lottery ticket program with the code on the following page. Examine the code and answer the following questions:
+- Suppose you have two instances of the `Lottery` contract, `l1` and `l2`. What will happen if you buy a ticket from `l1` and try to redeem it from `l2`?
+- Can you foresee any problems/weaknesses with this type system?
 ~~~
 contract Lottery {
     int winningNum;
@@ -62,8 +64,7 @@ contract Lottery {
     }
 }
 ~~~
-- Suppose you have two instances of the `Lottery` contract, `l1` and `l2`. What will happen if you buy a ticket from `l1` and try to redeem it from `l2`?
-- Can you foresee any problems/weaknesses with this type system?
+
 
 ## Part 2
 
