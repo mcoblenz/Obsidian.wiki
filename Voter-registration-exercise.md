@@ -1,47 +1,42 @@
 # Voter Registration
 
 You are tasked with designing a voter registration system for a small democratic nation. Every citizen of this country has a valid ID card with a corresponding number. The country maintains a ledger of the ID numbers of all citizens. The process of registering to vote is as follows:
-
 - A citizen who is not registered to vote can fill out and submit a registration application with certain pertinent information (e.g. name, age, ID number, etc.)
-- On the application, the citizen can choose to register with one of the parties, party #1 or party #2, or to not register with a party. 
-- The application is then processed, in order to ascertain that the citizen meets all the requirements necessary in order to vote (e.g. they are old enough, they have a valid name and ID number, etc.). While the application is being processed, the citizen cannot vote, and they cannot submit another application. 
-- Once an application has been processed, the citizen either accepted or rejected. If they are accepted, they are able to vote in national elections. If they chose to register with a political party, they are also able to vote in elections specific to that party. A citizen who has been accepted is not able to submit a new registration application. 
+- The application is then processed, in order to ascertain that the citizen meets all the requirements necessary in order to vote (e.g. they are old enough, they have a valid name and ID number, etc.). While the application is being processed, the citizen cannot vote, and they cannot submit another application.
+- Once an application has been processed, the citizen is either accepted or rejected. If accepted, they are able to vote in national elections. A citizen who has been accepted is not able to submit a new registration application.
 - If a citizen was rejected, they are not able to vote in any elections, and they cannot submit a new registration application.
+
 
 ## Part 1
 
 Design, using pseudocode, a program that takes a citizen's registration application and takes appropriate action based on the status of that citizen. Do not attempt to write code that resembles any particular language. We want to see the kind of code you would want to be able to write. The goal here is to see how people naturally go about solving problems like this. You can make the following assumptions:
-- There is a ledger of the names and ID numbers of all citizens, which you (the developer of the program) have access to. 
-- On the registration form, a citizen fills in their name, age, ID number, and which party they want to register with: party #1 or party #2.
-- The only criteria for being eligible to vote are that the citizen is over 18 and has a valid name and ID number. 
+- There is a ledger of the names and ID numbers of all citizens, which you (the developer of the program) have access to.
+- On the registration form, a citizen fills in their name, age, and ID number.
+- The only criteria for being eligible to vote are that the citizen is over 18 and has a valid name and ID number.
+
 
 ## Part 2 
 
 One possible approach to solving this problem is using states. Here is an example of what a state diagram for this program may look like: 
 
-![](https://github.com/mcoblenz/Obsidian/blob/master/user_study_docs/VoterRegistrationDiagram.png)
-
-(Note that Party1 and Party2 are substates of CanVote.)
+![](https://github.com/mcoblenz/Obsidian/blob/master/user_study_docs/VoterRegistrationDiagramv2.png)
 
 Redesign your system to include the specific states and state transitions shown in this diagram. State-specific actions should only be possible in the appropriate state. For instance, the information in the ledger of citizens should only be accessed/used in the processing state.
 
 ## Part 3
-
-Here is, broadly, what an implementation of this system may look like in Obsidian. This implementation defines states and transactions, but transitions between states in the Citizen contract are still missing. 
-
+(You can now look at the Obsidian tutorial.)
+Below is what an implementation of this system may look like in Obsidian. This implementation defines states and transactions, but transitions between states in the Citizen contract are still missing.
 Your task here is to add state transitions to this code. You may write them in whatever way makes the most sense for the design of the program. The result of calling submitApplication should be that the citizen is in either the CanVote or CannotVote state. Places where you may want to add state transitions are marked with //TODO.
 ```
 contract Application {
     string name;
     int age;
     int idNum;
-    int whichParty;
 
-    Application(string name, int age, int idNum, int whichParty) {
+    Application(string name, int age, int idNum) {
         this.name = name;
         this.age = age;
         this.idNum = idNum;
-        this.whichParty = whichParty;
     }
 
     transaction getAge() returns int {
@@ -52,9 +47,6 @@ contract Application {
         return idNum;
     }
 
-    transaction getWhichParty() returns int {
-        return this.whichParty;
-    }
 }
 
 contract Citizen {
@@ -67,8 +59,8 @@ contract Citizen {
     state Unregistered {
 
         transaction submitApplication(string name, int age, 
-                                      int idNum, int whichParty) {
-            Application app = new Application(name, age, idNum, whichParty);
+                                      int idNum) {
+            Application app = new Application(name, age, idNum);
             //TODO
         }
     }
@@ -81,6 +73,7 @@ contract Citizen {
             // In this transaction we access the ledger and check whether 
             // the name, age, and ID number listed on app are valid.
             // If they are, canVote is set to true.
+            // …
 
             if (canVote) {
                 //TODO
@@ -94,38 +87,17 @@ contract Citizen {
     state CanVote {
         Application app;
 
-        transaction checkParty() {
-        //assume that if they listed a number besides 1 or 2 
-        //it means they chose not to register with a party
-           if (app.getWhichParty() == 1) {
-               //TODO
- 
-           }
-
-           if (app.getWhichParty() == 2) {
-               //TODO
-           }
-        }
-
         transaction submitApplication(string name, int age, 
-                                      int idNum, int whichParty) {
+                                      int idNum) {
             //TODO: this transaction handles what happens if a citizen who is
             //registered to vote attempts to submit a new application.
             }
-
-        state Party1 {
-
-        }
-
-        state Party2 {
-
-        }
     }
 
     state CannotVote {
 
         transaction submitApplication(string name, int age, 
-                                      int idNum, int whichParty) {
+                                      int idNum) {
             //TODO: this transaction handles what happens if a citizen who is
             //ineligible to vote attempts to submit a new application.
         }
@@ -133,11 +105,8 @@ contract Citizen {
 }
 ```
 ## Part 4
-
-Provided below are several different options for writing state transitions in Obsidian. Examine them and modify your code to use one of these options for state transitions, then answer the following questions:
-- Which option did you pick, and why? 
-- Is there anything confusing about any of these options? 
-### Option 1
+Provided below are several different options for writing state transitions in Obsidian, as well as an unfinished Obsidian contract. Your task is to implement transactions a and b of the contract with the correct behavior, described in the comments of the transactions. Implement these transactions once using each style of state transition (so three times total). You can add additional code outside of transactions a and b if it is necessary. Places where you should add transitions are marked with //TODO.
+###Option 1
 ```
 contract C {
     state Start {
@@ -160,11 +129,9 @@ contract C {
     }
 }
 ```
-With this option, you are allowed to use a transaction or field that is defined in a state you are not currently in, if you have transitioned to that state. 
-
-For instance, you are allowed to use the `toS2` transaction inside the Start state, even though that transaction is defined with `S1`. This is because you have transitioned to `S1` in the previous line. 
-
-### Option 2 
+With this option, you are allowed to use a transaction or field that is defined in a state you are not currently in, if you have transitioned to that state.
+For instance, you are allowed to use the toS2 transaction inside the Start state, even though that transaction is defined with S1. This is because you have transitioned to S1 in the previous line.
+###Option 2
 ```
 contract C {
     state Start {
@@ -189,8 +156,8 @@ contract C {
 ```
 With this option, you can only use transactions or fields that are defined within the state you are currently in - thus, a state transition must be the final line of a transaction.
 
-The only exception to this is the optional indented `then` statement that follows a state transition, wherein you can call one transaction in the state you have just transitioned to. 
-
+The only exception to this is the optional indented then statement that follows a state transition, wherein you can call one transaction in the state you have just transitioned to.
+ 
 ### Option 3
 ```
 contract C {
@@ -205,7 +172,7 @@ contract C {
             // We do not need to do anything in this case, 
             // but this is here as an example.
             }
-            x = … // This code runs only if the current state is Start. 
+            x = … // This code runs only if the current state is Start. 
                   // Again, we do not do anything in this case,
                   // but this is here as an example.
         }
@@ -220,11 +187,10 @@ contract C {
     }
 }
 ```
-With this option, we have an `in {state}` block within which we can use transactions and fields defined in the corresponding state. In this example, you are obviously in state `S1` after the line `->S1{x1 = x}`, so the `in S1` block is executed, and the `in S2` block is not necessary. 
+With this option, we have an in {state} block within which we can use transactions and fields defined in the corresponding state. In this example, you are obviously in state S1after the line ->S1{x1 = x}, so the in S1 block is executed, and the in S2 block is not necessary.
 
-## Part 5
-You are provided with an unfinished Obsidian contract below. Your task is to implement transactions `a` and `b` with the correct behavior, described in the comments of the transactions. Implement these transaction once using each style of state transition (so three times total). You can add additional code outside of transactions `a` and `b` if it is necessary. Places where you should add transitions are marked with //TODO.
-~~~
+Here is the unfinished Obsidian contract:
+```
 main contract C {
 
     C() {
@@ -276,6 +242,9 @@ main contract C {
         }
     }
 }
-~~~
-- Which option did you prefer, and why?
-- What, if anything, did you learn/realize about each option that was not obvious in part 4?
+```
+
+## Part 5
+Modify your code from part 3 to use one of these options for state transitions, then answer the following questions:
+- Which option did you pick, and why?
+- Is there anything confusing about any of these options?
