@@ -30,7 +30,6 @@ contract Lottery {
     contract LotteryTicket {
         int ticketNum;
         Account ticketAccount;
-        Account ticketAccount;
 
         // LotteryTicket constructor
         LotteryTicket(int num, Account account) {
