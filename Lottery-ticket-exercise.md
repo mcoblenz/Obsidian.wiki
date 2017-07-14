@@ -109,7 +109,8 @@ contract LotteryPlayer {
 Below are two options for avoiding the loss of ticket in this scenario.
 - Which option do you prefer, and why?
 - Is there anything confusing about either of these options? Can you foresee any problems arising with either of them?
-###Option 1
+
+### Option 1
 ```
 contract LotteryPlayer {
   state HasTicket {
@@ -133,7 +134,7 @@ contract LotteryPlayer {
 
 In this system, reading from an owned field (like a lottery ticket), as we do in the line ticket = this.ticket, causes the field to become "missing" - that is, we cannot use the field again. Reading from a missing field causes an error. To perform a state transition from S1 to S2, all the owned fields of S1 (that are not in S2) must be missing.
  
-###Option 2
+### Option 2
 ```
 contract LotteryPlayer {
   state HasTicket {
