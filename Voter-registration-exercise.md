@@ -107,7 +107,7 @@ contract Citizen {
 ## Part 4
 Provided below are several different options for writing state transitions in Obsidian, as well as an unfinished Obsidian contract. Your task is to implement transactions a and b of the contract with the correct behavior, described in the comments of the transactions. Implement these transactions once using each style of state transition (so three times total). You can add additional code outside of transactions a and b if it is necessary. Places where you should add transitions are marked with //TODO.
 
-###Option 1
+### Option 1
 ```
 contract C {
     state Start {
@@ -133,7 +133,7 @@ contract C {
 With this option, you are allowed to use a transaction or field that is defined in a state you are not currently in, if you have transitioned to that state.
 For instance, you are allowed to use the toS2 transaction inside the Start state, even though that transaction is defined with S1. This is because you have transitioned to S1 in the previous line.
 
-###Option 2
+### Option 2
 ```
 contract C {
     state Start {
