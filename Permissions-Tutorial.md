@@ -1,4 +1,3 @@
-# A permissions tutorial
 There are two kinds of contracts: resource contracts and non-resource contracts. The latter is the default; resource contracts are declared with the `resource` keyword. For example:
 
 ```
