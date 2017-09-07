@@ -1,10 +1,78 @@
-At this point, we've roughly decided on the "owner-as-modifier" principle: that is, some contracts have a single linear "owner" permission which holds exclusive right to mutate the state of the contract. We have also established that "shared" contracts are useful (i.e. contracts where there access to mutation is unrestricted). However, there are still some outstanding ambiguities with the permission system.
+# A permissions tutorial
+There are two kinds of contracts: resource contracts and non-resource contracts. The latter is the default; resource contracts are declared with the `resource` keyword. For example:
 
-# Where to declare permissions
+```
+resource contract Money {
+  int amount;
+}
+```
 
-Permissions can, roughly, be declared on a per-instance or per-type basis. That is, we can either have `owned contract C {...}` and `new C(...)`, or `contract C {...}` and `new owned C(...)`.
+Or:
+```
+contract Student {
+  flavor Enrolled {
+  }
+  flavor Graduated {
+  }
 
-Deciding which form to use is more or less a matter of answering the following question: are there any contracts that might be `shared` in some instances and `owned` in others?
+  transaction graduate () available in Enrolled {
+    ->Graduated();
+  }  
+}
+```
+
+Our university only has room for one student. The registrar might be implemented like this:
+
+```
+contract Registrar {
+  Student.Enrolled s;
+}
+```
+
+There may be other contracts that also reference the same student, however. Because the student might graduate, and the Registrar is responsible for changing the graduation status, all the other references to the Student cannot depend on whether the student is still enrolled:
+```
+contract StudentClub {
+  Student member;
+}
+```
+
+The Registrar cannot give anyone else references to a student that guarantee the student is still enrolled because the registrar reserves the right to change the student. However, it can give out `readonly` references that do not guarantee flavor:
+
+```
+contract Registrar {
+  Student.Enrolled s;
+
+  transaction getStudentReadonly() returns readonly Student // OK
+  {
+    return s;
+  }
+
+  transaction getStudent() returns Student.Enrolled // COMPILE ERROR
+  {
+    return s;
+  }
+}
+```
+
+Another option is to not guarantee flavor. Here, the Registrar does not know what kind of Student it has. In that case, there may be many references to the same Student, each of which allows mutation.
+ ```
+contract Registrar {
+  Student s;
+
+  transaction getStudentReadonly() returns readonly Student // OK; 
+  {
+    return s;
+  }
+
+  transaction getStudent() returns Student // OK
+  {
+    return s;
+  }
+}
+```
+
+For resources, the situation is similar except that there is always exactly one reference that includes flavor. All other references must be readonly; those references can be used to get information about the contract instance but cannot be used to modify it.
+
 
 # Borrowing
 
@@ -34,4 +102,3 @@ contract C {
 This pattern has the advantage of making it statically clear to the caller whether they have authorization or not (one either invokes the transaction correctly with the `OwnerToken`, or not). It also possibly makes addresses unnecessary in the blockchain language itself, which simplifies things a bit. This pattern is bothersome to implement without borrowing though: in many cases, the authorizing token should be given back to the caller, but this must be done with return values if borrowing is not supported.
 
 Of course, adding borrowing adds additional complexity to a system that already presents several concepts that are likely new for the typical programmer.
-
