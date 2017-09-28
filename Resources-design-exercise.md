@@ -25,9 +25,19 @@ However, the code below is incomplete as resources are not being handled properl
 
 @Resource class License {…}
 @Resource class StudentId {…}
+@Resource class Money {…}
+
+class Person {
+  Wallet w;
+  
+  // If I find money on the street, I put it in my wallet.
+  transaction foundMoney(Money m) {
+    w.addMoney(m);
+    w.addMoney(m); // COMPILE ERROR: can't consume Money twice because it is a @Resource.
+  }
+}
 
 class Wallet {
-
   state HasLicenseOnly;
   state HasStudentIdOnly;
   state HasLicenseAndStudentId;
@@ -35,6 +45,16 @@ class Wallet {
 
   License license available in HasLicenseOnly, HasLicenseAndStudentId;
   StudentId id available in HasStudentIdOnly, HasLicenseAndStudentId;
+  Money money; // available in all states
+
+  transaction addMoney(Money m) {
+    if (m.value() + money.value() > 100) {
+      // TODO: enforce wallet capacity of $100
+    }
+    else {
+          money = money.merge(m); // combines the value of m with the value in the existing Money object
+    }
+  }
 
   transaction addLicense(License newLicense) available in HasStudentIdOnly, Empty {
   	if (in HasStudentIdOnly) {
