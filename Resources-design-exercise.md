@@ -25,53 +25,53 @@ However, the code below is incomplete as resources are not being handled properl
 
 class Wallet {
 
-    state HasLicenseOnly;
-    state HasStudentIdOnly;
-    state HasLicenseAndStudentId;
-    state Empty;
+  state HasLicenseOnly;
+  state HasStudentIdOnly;
+  state HasLicenseAndStudentId;
+  state Empty;
 
-    License license available in HasLicenseOnly, HasLicenseAndStudentId;
-    StudentId id available in HasStudentIdOnly, HasLicenseAndStudentId;
+  License license available in HasLicenseOnly, HasLicenseAndStudentId;
+  StudentId id available in HasStudentIdOnly, HasLicenseAndStudentId;
 
-	transaction addLicense(License newLicense) available in HasStudentIdOnly, Empty {
-		if (in HasStudentIdOnly) {
-			->HasLicenseAndStudentId
-		} else {
-			->HasLicenseOnly
-		}
-	}
+  transaction addLicense(License newLicense) available in HasStudentIdOnly, Empty {
+  	if (in HasStudentIdOnly) {
+  		->HasLicenseAndStudentId
+  	} else {
+  		->HasLicenseOnly
+  	}
+  }
 
-	transaction addStudentId(StudentId newId) available in HasLicenseOnly, Empty {
-		if (in HasLicenseOnly) {
-			->HasLicenseAndStudentId
-		} else {
-			->HasStudentIdOnly
-		}
-	}
+  transaction addStudentId(StudentId newId) available in HasLicenseOnly, Empty {
+  	if (in HasLicenseOnly) {
+  		->HasLicenseAndStudentId
+  	} else {
+  		->HasStudentIdOnly
+  	}
+  }
 
-	transaction addLicenseAndStudentId(License newLicense, StudentId newId) available in Empty {
-		->HasLicenseAndStudentId
-	}
+  transaction addLicenseAndStudentId(License newLicense, StudentId newId) available in Empty {
+  	->HasLicenseAndStudentId
+  }
 
-	transaction removeLicense() available in HasLicenseOnly, HasLicenseAndStudentId {
-		if (in HasLicenseOnly) {
-			->Empty
-		} else {
-			->HasStudentIdOnly
-		}
-	}
+  transaction removeLicense() available in HasLicenseOnly, HasLicenseAndStudentId {
+  	if (in HasLicenseOnly) {
+  		->Empty
+  	} else {
+  		->HasStudentIdOnly
+  	}
+  }
 
-	transaction removeStudentId() available in HasStudentIdOnly, HasLicenseAndStudentId {
-		if (in HasStudentIdOnly) {
-			->Empty
-		} else {
-			->HasLicenseOnly
-		}
-	}
+  transaction removeStudentId() available in HasStudentIdOnly, HasLicenseAndStudentId {
+  	if (in HasStudentIdOnly) {
+  		->Empty
+  	} else {
+  		->HasLicenseOnly
+  	}
+  }
 
-	transaction removeLicenseAndStudentId() available in HasLicenseAndStudentId {
-		 ->Empty
-	}
+  transaction removeLicenseAndStudentId() available in HasLicenseAndStudentId {
+  	 ->Empty
+  }
 }
 ```
 
@@ -81,115 +81,115 @@ For this task you will be given various code design options for resource handlin
 ## Code Sample Set 1
 ```c
 //Option 1
-	transaction putInLicenseAndStudentId(License newLicense, StudentId newId) available in Empty {
-      ->HasLicenseAndStudentId(license = newLicense, id = newId)
-	}
+transaction putInLicenseAndStudentId(License newLicense, StudentId newId) available in Empty {
+  ->HasLicenseAndStudentId(license = newLicense, id = newId)
+}
 
 //Option 2
-	transaction putInLicenseAndStudentId(License newLicense, StudentId newId) available in Empty {
-      newLicense -> HasLicenseAndStudentId.license
-      newId -> HasLicenseAndStudentId.id
-      ->HasLicenseAndStudentId
-	}
+transaction putInLicenseAndStudentId(License newLicense, StudentId newId) available in Empty {
+  newLicense -> HasLicenseAndStudentId.license
+  newId -> HasLicenseAndStudentId.id
+  ->HasLicenseAndStudentId
+}
 
 //Option 3
-    //specialized state constructor
-    state HasLicenseAndStudentId(License license, StudentId id);
+//specialized state constructor
+state HasLicenseAndStudentId(License license, StudentId id);
 
-	transaction putInLicenseAndStudentId(License newLicense, StudentId newId) available in Empty {
-      ->HasLicenseAndStudentId(newLicense, newId)
-	}
+transaction putInLicenseAndStudentId(License newLicense, StudentId newId) available in Empty {
+  ->HasLicenseAndStudentId(newLicense, newId)
+}
 
 //Option 4
-	transaction putInLicenseAndStudentId(License newLicense, StudentId newId) available in Empty {
-      ->HasLicenseAndStudentId
-      license = newLicense;
-      id = newId;
-	}
+transaction putInLicenseAndStudentId(License newLicense, StudentId newId) available in Empty {
+  ->HasLicenseAndStudentId
+  license = newLicense;
+  id = newId;
+}
 ```
 
 ## Questions
 1. What do all of the code samples above attempt to accomplish with respect to resources?
 2. For each option above briefly describe what the transaction body is doing.
 3. For each option above briefly describe how it differs from the other three options.
-  * The differences can be syntactic and/or conceptual.
+    * The differences can be syntactic and/or conceptual.
 4. Rank the options from 1 to 4 with 1 being your favorite and 4 being your least favorite. Briefly indicate the reasons for your choices.
 
 ## Code Sample Set 2
 ```c
 //Option 1
-    transaction removeLicenseAndStudentId() available in HasLicenseAndStudentId returns Resources {
-      Resources resources = ->Empty
+transaction removeLicenseAndStudentId() available in HasLicenseAndStudentId returns Resources {
+  Resources resources = ->Empty
 
-      console.out("License with license number " +
-        resources.license.licenseNumber + " is being removed.");
-      console.out("Student Id with Id number " +
-        resources.id.idNumber + " is being removed.");
+  console.out("License with license number " +
+    resources.license.licenseNumber + " is being removed.");
+  console.out("Student Id with Id number " +
+    resources.id.idNumber + " is being removed.");
 
-      return resources;
-	}
+  return resources;
+}
 
 //Option 2
-    transaction removeLicenseAndStudentId() available in HasLicenseAndStudentId returns (returnLicense, returnId) {
-      (returnLicense = license, returnId = id) = ->Empty
+transaction removeLicenseAndStudentId() available in HasLicenseAndStudentId returns (returnLicense, returnId) {
+  (returnLicense = license, returnId = id) = ->Empty
 
-      console.out("License with license number " +
-        returnLicense.licenseNumber + " is being removed.");
-      console.out("Student Id with Id number " +
-        returnId.idNumber + " is being removed.");
+  console.out("License with license number " +
+    returnLicense.licenseNumber + " is being removed.");
+  console.out("Student Id with Id number " +
+    returnId.idNumber + " is being removed.");
 
-      return (returnLicense, returnId);
-	}
+  return (returnLicense, returnId);
+}
 ```
 
 ## Questions
 1. What do all of the code samples above attempt to accomplish with respect to resources?
 2. For each option above briefly describe what the transaction body is doing.
 3. For each option above briefly describe how it differs from the other option.
-  * The differences can be syntactic and/or conceptual.
+    * The differences can be syntactic and/or conceptual.
 4. Choose your favorite option. Briefly indicate the reason for your choice.
 
 ## Code Sample Set 3
 ```c
 //Option 1
-	transaction licenseAndStudentIdExpire() available in HasLicenseAndStudentId {
-      console.out("License with license number " +
-        license.licenseNumber + " has expired.";
-      console.out("Student Id with Id number " +
-        id.idNumber + " has expired.";
+transaction licenseAndStudentIdExpire() available in HasLicenseAndStudentId {
+  console.out("License with license number " +
+    license.licenseNumber + " has expired.";
+  console.out("Student Id with Id number " +
+    id.idNumber + " has expired.";
 
-      release(license, id);
-      ->Empty
-	}
+  release(license, id);
+  ->Empty
+}
 
 //Option 2
-	transaction licenseAndStudentIdExpire() available in HasLicenseAndStudentId {
-      ->Empty
+transaction licenseAndStudentIdExpire() available in HasLicenseAndStudentId {
+  ->Empty
 
-      console.out("License with license number " +
-        old.license.licenseNumber + " has expired.";
-      console.out("Student Id with Id number " +
-        old.id.idNumber + " has expired.";
+  console.out("License with license number " +
+    old.license.licenseNumber + " has expired.";
+  console.out("Student Id with Id number " +
+    old.id.idNumber + " has expired.";
 
-      release(old.license, old.id);
-	}
+  release(old.license, old.id);
+}
 
 //Option 3
-	transaction licenseAndStudentIdExpire() available in HasLicenseAndStudentId {
-      (returnLicense = license, returnId = id) = ->Empty
+transaction licenseAndStudentIdExpire() available in HasLicenseAndStudentId {
+  (returnLicense = license, returnId = id) = ->Empty
 
-      console.out("License with license number " +
-        returnLicense.licenseNumber + " has expired.";
-      console.out("Student Id with Id number " +
-        returnId.idNumber + " has expired.";
+  console.out("License with license number " +
+    returnLicense.licenseNumber + " has expired.";
+  console.out("Student Id with Id number " +
+    returnId.idNumber + " has expired.";
 
-      release(returnLicense, returnId);
-	}
+  release(returnLicense, returnId);
+}
 ```
 
 ## Questions
 1. What do all of the code samples above attempt to accomplish with respect to resources?
 2. For each option above briefly describe what the transaction body is doing.
 3. For each option above briefly describe how it differs from the other options.
-  * The differences can be syntactic and/or conceptual.
+    * The differences can be syntactic and/or conceptual.
 4. Rank the options 1 to 3 with 1 being your favorite and 3 being your least favorite. Briefly indicate the reasons for your choices.
