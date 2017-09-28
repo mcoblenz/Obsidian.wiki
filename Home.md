@@ -15,5 +15,5 @@ So far this is a place for discussion of various questions in the design of the 
 ### Potential study tasks ###
 - [Voter Registration Exercise](https://docs.google.com/document/d/1cCjybZiE07-W-7p7IljpGtnQDWUfhxVPHkDqabeXimA/edit?usp=sharing)
 - [Lottery Ticket Exercise](https://docs.google.com/document/d/1M_AaHypkNNswLvE2cdoqOKeJ_t6CJf5AtmTj-xgSZJI/edit?usp=sharing)
+- [[Resources Design Exercise|Resources-design-exercise]]
 - [[Obsidian Tutorial|Obsidian-Tutorial]]
-
