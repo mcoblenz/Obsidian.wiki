@@ -23,6 +23,9 @@ However, the code below is incomplete as resources are not being handled properl
 
 ```java
 
+@Resource class License {…}
+@Resource class StudentId {…}
+
 class Wallet {
 
   state HasLicenseOnly;
