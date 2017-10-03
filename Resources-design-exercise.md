@@ -132,11 +132,9 @@ transaction putInLicenseAndStudentId(License newLicense, StudentId newId) availa
 ```
 
 ## Questions
-1. What do all of the code samples above attempt to accomplish with respect to resources?
-2. For each option above briefly describe what the transaction body is doing.
-3. For each option above briefly describe how it differs from the other three options.
+1. For each option above briefly describe how it differs from the other three options.
     * The differences can be syntactic and/or conceptual.
-4. Rank the options from 1 to 4 with 1 being your favorite and 4 being your least favorite. Briefly indicate the reasons for your choices.
+2. Rank the options from 1 to 4 with 1 being your favorite and 4 being your least favorite. Briefly indicate the reasons for your choices.
 
 ## Code Sample Set 2
 ```c
@@ -166,11 +164,9 @@ transaction removeLicenseAndStudentId() available in HasLicenseAndStudentId retu
 ```
 
 ## Questions
-1. What do all of the code samples above attempt to accomplish with respect to resources?
-2. For each option above briefly describe what the transaction body is doing.
-3. For each option above briefly describe how it differs from the other option.
+1. For each option above briefly describe how it differs from the other option.
     * The differences can be syntactic and/or conceptual.
-4. Choose your favorite option. Briefly indicate the reason for your choice.
+2. Choose your favorite option. Briefly indicate the reason for your choice.
 
 ## Code Sample Set 3
 ```c
@@ -211,8 +207,6 @@ transaction licenseAndStudentIdExpire() available in HasLicenseAndStudentId {
 ```
 
 ## Questions
-1. What do all of the code samples above attempt to accomplish with respect to resources?
-2. For each option above briefly describe what the transaction body is doing.
-3. For each option above briefly describe how it differs from the other options.
+1. For each option above briefly describe how it differs from the other options.
     * The differences can be syntactic and/or conceptual.
-4. Rank the options 1 to 3 with 1 being your favorite and 3 being your least favorite. Briefly indicate the reasons for your choices.
+2. Rank the options 1 to 3 with 1 being your favorite and 3 being your least favorite. Briefly indicate the reasons for your choices.
