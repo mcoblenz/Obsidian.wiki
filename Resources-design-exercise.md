@@ -53,7 +53,7 @@ The money and license are special and will be referred to and marked as resource
 
 
 # Task 1
-<Imagine you have a programming language that allows you to represent state chart diagrams quite nicely, as seen below.>
+<!--Imagine you have a programming language that allows you to represent state chart diagrams quite nicely, as seen below.-->
 The Wallet state chart diagram is implemented as a class with state member variables and transaction methods. The state member variables contain their own member variables (resources) appropriate to each state and the transaction methods contain one or more transitions (`-><state name>`) from the current state to another.
 
 However, the code below is incomplete as resources are not being handled properly. Your task is to add to and/or modify the code below (where indicated with `// TODO:`) to ensure the license and money resources are handled properly by following the rules listed in the Resources section above.
