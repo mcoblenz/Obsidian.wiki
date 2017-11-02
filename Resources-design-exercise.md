@@ -20,6 +20,7 @@ For each task the money and license must follow certain properties/restrictions:
         Money money = newMoney;
         Money m = newMoney; // COMPILE ERROR: Money cannot be duplicated because it is a @Resource
         Money m = money; // no compiler error
+        wallet.addMoney(m);
       }
     }
     ```
@@ -40,9 +41,9 @@ For each task the money and license must follow certain properties/restrictions:
     }
     ```
   * The money and license cannot be dropped on the floor.
-    * They must be either passed, returned, or released.
+    * They must be either passed, returned, or released before going out of scope.
 
-The money and license are special and will be referred to and marked as resources.
+Since money and license have the above special rules/restrictions they will be referred to and marked as resources.
 
   <!--* No duplication of resources
     * Can only be assigned to one modifying reference variable at a time
@@ -54,7 +55,7 @@ The money and license are special and will be referred to and marked as resource
 
 # Task 1
 <!--Imagine you have a programming language that allows you to represent state chart diagrams quite nicely, as seen below.-->
-The Wallet state chart diagram is implemented as a class with state member variables and transaction methods. The state member variables contain their own member variables (resources) appropriate to each state and the transaction methods contain one or more transitions (`-><state name>`) from the current state to another.
+The Wallet state chart diagram is implemented as a class with state member variables and transaction methods. The state member variables contain their own member variables (that happen to be resources) appropriate to each state and the transaction methods contain one or more transitions (`-><state name>`) from the current state to another.
 
 However, the code below is incomplete as resources are not being handled properly. Your task is to add to and/or modify the code below (where indicated with `// TODO:`) to ensure the license and money resources are handled properly by following the rules listed in the Resources section above.
 
@@ -130,7 +131,7 @@ For this task you will be given various code design options for resource handlin
 ## Passing Resources
 
 ### Option 1
-Resources are assigned to the state member variables available in the state being transitioned to with the state transition. All the transition state member variables must be assigned at once.
+Resources are and must be assigned to the state member variables available in the state being transitioned to with the state transition. All the transition state member variables must be assigned at once.
 
 Ex.
 ```c
@@ -141,7 +142,7 @@ transaction putInLicenseAndMoney(License newLicense, Money newMoney) available i
 ```
 
 ### Option 2
-Resources are assigned to the state member variables available in the state being transitioned to before the state transition. The transition state member variables are assigned individually and are annotated with the transition state they are currently in the scope of.
+Resources are and must be assigned to the state member variables available in the state being transitioned to before the state transition. The transition state member variables are assigned individually and are annotated with the transition state they are currently in the scope of.
 
 Ex.
 ```c
@@ -154,7 +155,7 @@ transaction putInLicenseAndMoney(License newLicense, Money newMoney) available i
 ```
 
 ### Option 3
-Resources are assigned to the state member variables available in the state being transitioned to before the state transition. The transition state member variables are assigned individually.
+Resources are and must be assigned to the state member variables available in the state being transitioned to before the state transition. The transition state member variables are assigned individually.
 
 Ex.
 ```c
@@ -167,7 +168,7 @@ transaction putInLicenseAndMoney(License newLicense, Money newMoney) available i
 ```
 
 ### Option 4
-Resources are assigned to the state member variables available in the state being transitioned to after the state transition. The transition state member variables are assigned individually.
+Resources are and must be assigned to the state member variables available in the state being transitioned to after the state transition. The transition state member variables are assigned individually.
 
 Ex.
 ```c
@@ -396,7 +397,7 @@ transaction licenseExpires() available in HasLicenseAndMoney {
 2. Rank the options 1 to 3 with 1 being your favorite and 3 being your least favorite. Briefly indicate the reasons for your choices.-->
 
 # Task 3
-Implement each of the Passing Resources design options within the following transaction. Follow the TODO when implementing each design option.
+Implement each of the Passing Resources design options within the following transaction. Follow the `// TODO:` when implementing each design option.
 <!--to ensure money and a license are added to the wallet. The wallet has a money capacity of $100. You must also make sure the wallet transitions to the correct state.-->
 
 ```java
@@ -438,7 +439,7 @@ class Wallet {
 2. Why do you prefer that design option over the others?
 
 # Task 4
-Implement each of the Returning Resources design options within the following transaction. Follow the TODOs when implementing each design option.
+Implement each of the Returning Resources design options within the following transaction. Follow the `// TODO:`'s when implementing each design option.
 
 <!--Ensure that the resources are handled properly as indicated in the Resources section.-->
 
@@ -454,7 +455,7 @@ class Wallet {
 
   // TODO: Ensure resources are handled properly as indicated in the Resources section by finishing the transaction below with each design decision for Returning Resources and any other necessary code.
   // Ensure the transaction below returns the specified amount of money (if that amount does not exceed the amount of money in the wallet) and a license.
-  //If the specified amount exceeds the amount in the wallet then all of the money in the wallet should be returned.
+  // If the specified amount exceeds the amount in the wallet then all of the money in the wallet should be returned.
   // You may assume, as in the last task, that a Money resource has methods to add and subtract money from it by passing in the money value of type double to add or subtract.
   // Make sure the transaction transitions to the correct state if/when necessary.
   transaction takeOutLicenseAndMoney(double amount) available in HasLicenseAndMoney {
@@ -479,7 +480,7 @@ class Wallet {
 2. Why do you prefer that design option over the others?
 
 # Task 5
-Implement the Releasing Resources design options within the following transaction where indicated with TODOs. Follow the instructions in the TODOs when implementing the options.
+Implement the Releasing Resources design options within the following transaction where indicated with `// TODO`'s. Follow the instructions in the `// TODO`'s when implementing the options.
 
 ```java
 class Wallet {
