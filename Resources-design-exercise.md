@@ -127,7 +127,7 @@ if (newMoney.value() + money.value() > 100) {
 # Task 2
 For this task you will be given various code design options for resource handling based on the Wallet code example from Task 1. Your task is to read and understand each design option.
 
-## Passing resources
+## Passing Resources
 
 ### Option 1
 Resources are assigned to the state member variables available in the state being transitioned to with the state transition. All the transition state member variables must be assigned at once.
@@ -217,11 +217,12 @@ When resources in the current state do not exist in the state being transitioned
 
 ```c
 // Option 2
-transaction takeOutLicenseAndMoney() available in HasLicenseAndMoney returns (returnLicense, returnMoney) {
+transaction takeOutLicenseAndMoney() available in HasLicenseAndMoney returns (License, Money) {
   (returnLicense = license, returnMoney = money) = ->Empty
 
-  print("License with license number " +
-    returnLicense.licenseNumber +
+  print(
+    "License with license number " +
+    returnLicense.licenseNumber() +
     " is being removed."
   );
   print(
@@ -246,7 +247,7 @@ release(tuple);
 
 ```
 
-## Releasing resources
+## Releasing Resources
 
 ### Option 1
 Resources from the current state are released before transitioning from that state to another state where the resources no longer exists.
@@ -255,8 +256,11 @@ Ex.
 ```c
 // Option 1
 transaction licenseExpires() available in HasLicenseAndMoney {
-  console.out("License with license number " +
-    license.licenseNumber + " has expired.";
+  print(
+    "License with license number " +
+    license.licenseNumber() +
+    " has expired."
+  );
 
   release(license);
 
@@ -274,8 +278,11 @@ Ex.
 transaction licenseExpires() available in HasLicenseAndMoney {
   returnedLicense = ->HasMoneyOnly
 
-  console.out("License with license number " +
-    returnedLicense.licenseNumber + " has expired.";
+  print(
+    "License with license number " +
+    returnedLicense.licenseNumber() +
+    " has expired."
+  );
 
   release(returnedLicense);
 }
@@ -389,9 +396,10 @@ transaction licenseExpires() available in HasLicenseAndMoney {
 2. Rank the options 1 to 3 with 1 being your favorite and 3 being your least favorite. Briefly indicate the reasons for your choices.-->
 
 # Task 3
-Implement each of the Passing Resources design options in the following code sample.
+Implement each of the Passing Resources design options within the following transaction. Follow the TODO when implementing each design option.
+<!--to ensure money and a license are added to the wallet. The wallet has a money capacity of $100. You must also make sure the wallet transitions to the correct state.-->
 
-```c
+```java
 class Wallet {
 
   ...
@@ -399,19 +407,22 @@ class Wallet {
   License license available in HasLicenseOnly, HasLicenseAndMoney;
   Money money available in HasMoneyOnly, HasLicenseAndMoney;
 
+  // TODO: Finish the transaction using each Passing resources design option to ensure resources are handled properly as indicated in the Resources section.
+  // Ensure the transaction adds money and a license to the wallet maintaining a wallet money capacity of $100.
+  // Also, make sure the wallet transitions to the correct state if/when necessary.
   transaction putInLicenseAndMoney(License newLicense, Money newMoney) available in Empty returns Money {
 
-		Money overcapacity = new Money(0);
+    Money overcapacity = new Money(0);
 
-		if (newMoney.value() <= 100) {
+    if (newMoney.value() <= 100) {
 
-		} else {
+    } else {
 
       double value = newMoney.value();
-			double leftover = value - 100;
+      double leftover = value - 100;
 
-			overcapacity.add(leftover);
-			newMoney.subtract(leftover);
+      overcapacity.add(leftover);
+      newMoney.subtract(leftover);
 
     }
 
@@ -419,9 +430,90 @@ class Wallet {
   }
 
   ...
+
 }
 ```
 
+1. Which of the Passing Resources design options do you prefer?
+2. Why do you prefer that design option over the others?
+
 # Task 4
+Implement each of the Returning Resources design options within the following transaction. Follow the TODOs when implementing each design option.
+
+<!--Ensure that the resources are handled properly as indicated in the Resources section.-->
+
+<!--The transaction below takes in as an argument the amount of money to take out of the wallet and should return that amount of money (if that amount does not exceed the amount of money in the wallet) and a license. If the specified amount exceeds the amount in the wallet then all of the money in the wallet should be returned.-->
+
+```java
+class Wallet {
+
+  ...
+
+  License license available in HasLicenseOnly, HasLicenseAndMoney;
+  Money money available in HasMoneyOnly, HasLicenseAndMoney;
+
+  // TODO: Ensure resources are handled properly as indicated in the Resources section by finishing the transaction below with each design decision for Returning Resources and any other necessary code.
+  // Ensure the transaction below returns the specified amount of money (if that amount does not exceed the amount of money in the wallet) and a license.
+  //If the specified amount exceeds the amount in the wallet then all of the money in the wallet should be returned.
+  // You may assume, as in the last task, that a Money resource has methods to add and subtract money from it by passing in the money value of type double to add or subtract.
+  // Make sure the transaction transitions to the correct state if/when necessary.
+  transaction takeOutLicenseAndMoney(double amount) available in HasLicenseAndMoney {
+
+    if (amount < money.value()) {
+
+    } else {
+
+    }
+
+  }
+
+  ...
+
+}
+
+// TODO: Invoke the transaction defined above and assign the returned resource collection to a new collection of that type.
+// TODO: Print the value of the money removed from the wallet.
+// You may assume, a Money resource has a method to return its value (as seen in the above transaction).
+```
+1. Which of the Returning Resources design options do you prefer?
+2. Why do you prefer that design option over the others?
 
 # Task 5
+Implement the Releasing Resources design options within the following transaction where indicated with TODOs. Follow the instructions in the TODOs when implementing the options.
+
+```java
+class Wallet {
+
+  ...
+
+  License license available in HasLicenseOnly, HasLicenseAndMoney;
+  Money money available in HasMoneyOnly, HasLicenseAndMoney;
+
+  // TODO: Ensure the correct resources are released using the design options for Releasing Resources where indicated.
+  // This transaction checks whether the license in the wallet has expired and/or the money in the wallet is 0.
+  // If either or both of those conditions are true, the license resource and/or the money resource should be released.
+  // Make sure the transaction transitions to the correct state if/when necessary.
+  transaction clearExpiredLicenseAndZeroMoney() available in HasLicenseAndMoney {
+
+    if (license.expiresDate() < system.date() && money.value() == 0) {
+      // TODO: license and money should both be released and an alert about it should be printed to the console using print()
+      // Solve this TODO for each design option for Releasing Resources and for a combination of both of them.
+
+    } else if (license.expiresDate() < system.date()) {
+      // TODO: license should be released and an alert about it should be printed to the console using print()
+      // Solve this using your preferred design option for Releasing Resources
+
+    } else if (money.value() == 0) {
+      // TODO: money should be released and an alert about it should be printed to the console using print()
+      // Solve this using your preferred design option for Releasing Resources
+
+    }
+
+  }
+
+  ...
+
+}
+```
+1. When would you use the first Releasing Resources design option over the second Releasing Resources design option?
+2. When would you use the second Releasing Resources design option over the first Releasing Resources design option?
