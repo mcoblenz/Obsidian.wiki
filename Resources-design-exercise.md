@@ -18,8 +18,8 @@ For each task the money and license must follow certain properties/restrictions:
       // If I find money on the street, I put it in my wallet.
       transaction foundMoney(Money newMoney) {
         Money money = newMoney;
-        wallet.addMoney(newMoney); // COMPILE ERROR: Money cannot be duplicated because it is a @Resource
-        wallet.addMoney(money); // no compiler error
+        Money m = newMoney; // COMPILE ERROR: Money cannot be duplicated because it is a @Resource
+        Money m = money; // no compiler error
       }
     }
     ```
