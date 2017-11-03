@@ -528,7 +528,9 @@ class Bar {
 
   // Option 2
   transaction foo() available in B {
-    r1 = ->A
+    r1 = ->A // in the case of more than one resource being
+             // returned either design option 1 or 2 of
+             // returning resources can be used
 
     print(r1.string());
 
