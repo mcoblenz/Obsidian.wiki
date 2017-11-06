@@ -90,7 +90,7 @@ class Wallet {
 
   // TODO: add a license and money to the wallet, there is not a wallet capacity for money
   // you may modify the method declaration (like with a return statement/type) or the state transition to your liking
-  transaction putInLicenseAndMoney(License newLicense, StudentId newMoney) available in Empty {
+  transaction putInLicenseAndMoney(License newLicense, Money newMoney) available in Empty {
 
     ->HasLicenseAndMoney
 
@@ -360,7 +360,7 @@ transaction takeOutLicenseAndMoney() available in HasLicenseAndMoney returns x {
 
 // add to
 x += money;
-// remove from (x.license can be read only after this)
+// remove from
 License newLicense = x.license;
 // release single resource
 release(x.money);
@@ -394,8 +394,17 @@ class Bar {
   }
 }
 
-// returned tuple
+// returned tuple variation 1
 (resource1, resource2) = Bar.foo();
+
+// returned tuple variation 2
+x = Bar.foo();
+// remove from
+Resource1 resource1 = x[0];
+// release single resource
+release(x[0]);
+// release tuple collection
+release(x);
 ```
 
 <!--
