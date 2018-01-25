@@ -44,7 +44,7 @@ Now, there is some nastiness that I'd love to fix but don't know how. Maybe you 
 Starting from your Obsidian code working directory:
 ````
 $ mkdir /tmp/runtime
-$ cp lib/protobuf-java-3.2.0.jar /tmp/runtime
+$ cp lib/protobuf-java-3.5.1.jar /tmp/runtime
 $ cp lib/json-20160810.jar /tmp/runtime/
 $ cp obs_output/IntContainer.jar /tmp/runtime/
 $ cd /tmp/runtime/
