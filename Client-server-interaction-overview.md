@@ -47,8 +47,6 @@ $ java -jar IntContainer.jar archive 1234
 ````
 For the client process, in a separate terminal window, again starting from your Obsidian working directory:
 ````
-$ cp obs_output/IntContainerClient.jar /tmp/runtime/
-$ cd /tmp/runtime
 $ java -jar IntContainerClient.jar localhost 1234
 ````
 You should see:
