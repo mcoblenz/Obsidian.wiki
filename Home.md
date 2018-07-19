@@ -10,6 +10,7 @@ So far this is a place for discussion of various questions in the design of the 
 - [[Enforcing linearity for state transitions and field accesses|Enforcing linearity for state transitions and field accesses]]
 
 ### Compiler and runtime architecture ###
+- [[Hyperledger Fabric setup|Setting-up-Hyperledger-Fabric-for-Obsidian]]
 - [[Client-server interaction overview|Client-server-interaction-overview]]
 
 ### Potential study tasks ###
