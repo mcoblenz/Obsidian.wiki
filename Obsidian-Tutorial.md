@@ -24,8 +24,10 @@ main contract Example {
 ```
 Once a contract has been written, the client writes a separate program wherein they can make a new instance of a contract and execute its transactions.
 ```
+import <path to the server code>
+
 main contract ExampleClient {
-   transaction main(remote ExampleClient ex) {
+   transaction main(remote ExampleClient@Shared ex) {
       int oldX = ex.setX(42);
       ex.setX(2);
    }
